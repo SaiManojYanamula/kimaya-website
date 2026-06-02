@@ -1,0 +1,193 @@
+/* ============================================================
+   Nova IVF Fertility — main.js
+   All interactive behaviour: nav, counters, form, scroll
+   ============================================================ */
+
+'use strict';
+
+/* ── DOM Ready ─────────────────────────────────────────────── */
+document.addEventListener('DOMContentLoaded', function () {
+  initMobileMenu();
+  initSmoothScroll();
+  initCounters();
+  initScrollReveal();
+  initHeaderScroll();
+  initMobileSubMenus();
+});
+
+/* ── MOBILE MENU ───────────────────────────────────────────── */
+function initMobileMenu() {
+  var hamburger  = document.getElementById('hamburger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  var mobileClose = document.getElementById('mobileClose');
+
+  if (!hamburger || !mobileMenu) return;
+
+  hamburger.addEventListener('click', function () {
+    mobileMenu.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  });
+
+  function closeMenu() {
+    mobileMenu.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (mobileClose) mobileClose.addEventListener('click', closeMenu);
+
+  // Close on backdrop click
+  mobileMenu.addEventListener('click', function (e) {
+    if (e.target === mobileMenu) closeMenu();
+  });
+
+  // ESC key
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeMenu();
+  });
+}
+
+/* ── MOBILE SUB-MENUS ─────────────────────────────────────── */
+function initMobileSubMenus() {
+  document.querySelectorAll('.mobile-toggle').forEach(function (toggle) {
+    toggle.addEventListener('click', function (e) {
+      e.preventDefault();
+      var sub = this.closest('.mobile-nav-item').querySelector('.mobile-sub');
+      if (sub) sub.classList.toggle('open');
+    });
+  });
+}
+
+/* ── SMOOTH SCROLL ────────────────────────────────────────── */
+function initSmoothScroll() {
+  document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+    anchor.addEventListener('click', function (e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+}
+
+/* ── HEADER SHADOW ON SCROLL ──────────────────────────────── */
+function initHeaderScroll() {
+  var header = document.getElementById('header');
+  if (!header) return;
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 60) {
+      header.style.boxShadow = '0 4px 24px rgba(0,0,0,.14)';
+    } else {
+      header.style.boxShadow = '0 2px 16px rgba(0,0,0,.08)';
+    }
+  });
+}
+
+/* ── COUNTER ANIMATION ────────────────────────────────────── */
+function initCounters() {
+  var counters = document.querySelectorAll('.number[data-target]');
+  if (!counters.length) return;
+
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      var el     = entry.target;
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var start  = 0;
+      var duration = 1600;
+      var step = Math.ceil(target / (duration / 16));
+
+      var timer = setInterval(function () {
+        start += step;
+        if (start >= target) {
+          el.textContent = target;
+          clearInterval(timer);
+        } else {
+          el.textContent = start;
+        }
+      }, 16);
+
+      observer.unobserve(el);
+    });
+  }, { threshold: 0.4 });
+
+  counters.forEach(function (c) { observer.observe(c); });
+}
+
+/* ── SCROLL REVEAL ────────────────────────────────────────── */
+function initScrollReveal() {
+  var elements = document.querySelectorAll(
+    '.service-card, .treatment-card, .blog-card, .why-point, .stat-card, .step'
+  );
+  if (!elements.length) return;
+
+  // Initial hidden state
+  elements.forEach(function (el) {
+    el.style.opacity    = '0';
+    el.style.transform  = 'translateY(24px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+  });
+
+  var revealObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry, i) {
+      if (!entry.isIntersecting) return;
+      setTimeout(function () {
+        entry.target.style.opacity   = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }, 60 * (i % 6));
+      revealObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+
+  elements.forEach(function (el) { revealObserver.observe(el); });
+}
+
+/* ── FORM SUBMIT ──────────────────────────────────────────── */
+function handleFormSubmit(e) {
+  e.preventDefault();
+
+  var name    = document.getElementById('name');
+  var phone   = document.getElementById('phone');
+  var btn     = e.target.querySelector('button[type="submit"]');
+  var origTxt = btn.textContent;
+
+  // Simple validation
+  if (!name.value.trim() || !phone.value.trim()) {
+    showFieldError(name.value.trim() ? phone : name, 'This field is required');
+    return;
+  }
+  if (!/^\+?[\d\s\-]{7,15}$/.test(phone.value.trim())) {
+    showFieldError(phone, 'Please enter a valid phone number');
+    return;
+  }
+
+  // Submit feedback
+  btn.textContent = 'Submitting…';
+  btn.disabled = true;
+
+  setTimeout(function () {
+    btn.textContent = '✅ Request Sent!';
+    btn.style.background = '#28a745';
+    e.target.reset();
+    setTimeout(function () {
+      btn.textContent = origTxt;
+      btn.disabled = false;
+      btn.style.background = '';
+    }, 3000);
+  }, 1200);
+}
+
+function showFieldError(field, msg) {
+  field.style.borderColor = '#dc3545';
+  field.focus();
+  var existing = field.nextElementSibling;
+  if (existing && existing.classList.contains('field-error')) return;
+  var err = document.createElement('span');
+  err.className = 'field-error';
+  err.style.cssText = 'color:#dc3545;font-size:.78rem;display:block;margin-top:4px;';
+  err.textContent = msg;
+  field.parentNode.appendChild(err);
+  setTimeout(function () {
+    field.style.borderColor = '';
+    if (err.parentNode) err.parentNode.removeChild(err);
+  }, 3000);
+}
