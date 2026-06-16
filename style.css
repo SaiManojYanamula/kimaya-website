@@ -177,6 +177,40 @@ button { cursor: pointer; border: none; background: none; }
   transition: var(--transition);
 }
 .dropdown a:hover { background: var(--primary-lt); color: var(--primary); padding-left: 28px; }
+/* Nested Dropdown */
+.dropdown-item {
+  position: relative;
+}
+
+.sub-dropdown {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  min-width: 220px;
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(0,0,0,.15);
+  padding: 10px 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+}
+
+.dropdown-item:hover .sub-dropdown {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sub-dropdown a {
+  display: block;
+  padding: 10px 20px;
+  color: var(--text);
+}
+
+.sub-dropdown a:hover {
+  background: var(--primary-lt);
+  color: var(--primary);
+}
 
 /* Hamburger */
 .hamburger { display: none; flex-direction: column; gap: 5px; padding: 6px; }
