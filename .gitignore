@@ -9,3 +9,15 @@ Thumbs.db
 # Temp
 *.log
 *.tmp
+
+# Node & Vite
+node_modules/
+dist/
+dist-ssr/
+*.local
+.env.local
+.env.*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
