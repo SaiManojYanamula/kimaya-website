@@ -131,7 +131,7 @@ button { cursor: pointer; border: none; background: none; }
   justify-content: space-between;
   padding: 14px 20px;
 }
-.logo img { height: 38px; width: auto; }
+.logo img { height: 55px; width: auto;object-fit: contain; }
 
 /* ── NAV ────────────────────────────────────────────────── */
 .nav-menu { display: flex; align-items: center; gap: 4px; }

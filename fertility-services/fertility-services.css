@@ -1,0 +1,105 @@
+/* ============================================================
+   Fertility Services Pages Stylesheet
+   Reuses Nova IVF design language from ../style.css
+   ============================================================ */
+
+/* ============================================================
+   Section: Breadcrumb Navigation
+   ============================================================ */
+.breadcrumb {
+  padding: 24px 0;
+  background: var(--white);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}
+.breadcrumb a {
+  color: var(--text);
+  text-decoration: none;
+  transition: var(--transition);
+}
+.breadcrumb a:hover {
+  color: var(--primary);
+}
+.breadcrumb .separator {
+  margin: 0 10px;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+.breadcrumb .current {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ============================================================
+   Section: Hero Banner
+   ============================================================ */
+.hero-service {
+  position: relative;
+  width: 100%;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: var(--dark);
+}
+.hero-service-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  opacity: 0.9;
+}
+.hero-service-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(26, 26, 46, 0.6),
+    rgba(26, 26, 46, 0.3)
+  );
+  z-index: 2;
+}
+
+/* ============================================================
+   Section: Content Area
+   ============================================================ */
+.service-content {
+  padding: 64px 0;
+}
+.service-content .container {
+  max-width: 1100px;
+}
+.service-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 28px;
+  line-height: 1.2;
+}
+.service-description {
+  font-size: 1.05rem;
+  color: var(--text);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+/* ============================================================
+   Section: Responsive Adjustments
+   ============================================================ */
+@media (max-width: 768px) {
+  .hero-service {
+    min-height: 320px;
+  }
+  .service-content {
+    padding: 48px 0;
+  }
+}
