@@ -110,9 +110,9 @@ button { cursor: pointer; border: none; background: none; }
   border-radius: 50px;
   font-weight: 700;
 }
-.btn-appt {
+.header-top .btn-appt {
   background: var(--white);
-  color: var(--primary);
+  color: var(--primary) !important;
   padding: 6px 18px;
   border-radius: 50px;
   font-weight: 700;
@@ -122,16 +122,16 @@ button { cursor: pointer; border: none; background: none; }
   gap: 6px;
   transition: var(--transition);
 }
-.btn-appt:hover { background: var(--primary-lt); }
-.btn-appt img { width: 16px; height: 16px; }
+.header-top .btn-appt:hover { background: var(--primary-lt); }
+.header-top .btn-appt img { width: 16px; height: 16px; }
 
 .header-main .container {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 20px;
+  padding: 0 20px;
 }
-.logo img { height: 38px; width: auto; }
+.logo img { height: 60px; width: auto; }
 
 /* ── NAV ────────────────────────────────────────────────── */
 .nav-menu { display: flex; align-items: center; gap: 4px; }
@@ -147,6 +147,7 @@ button { cursor: pointer; border: none; background: none; }
   color: var(--dark);
   border-radius: 8px;
   transition: var(--transition);
+  white-space: nowrap;
 }
 .nav-link:hover, .nav-link.active { color: var(--primary); background: var(--primary-lt); }
 .nav-link .arrow { font-size: .7rem; transition: transform .2s; }
@@ -608,7 +609,7 @@ footer {
   gap: 40px;
   margin-bottom: 48px;
 }
-.footer-logo { height: 36px; margin-bottom: 16px; filter: brightness(0) invert(1); }
+.footer-logo { height: 48px; margin-bottom: 16px; filter: brightness(0) invert(1); }
 .footer-desc { font-size: .87rem; line-height: 1.7; margin-bottom: 20px; }
 .footer-social { display: flex; gap: 12px; }
 .footer-social a {
@@ -712,15 +713,22 @@ footer {
 .mobile-sticky-cta a:hover { background: rgba(255,255,255,.25); }
 
 /* ── RESPONSIVE ───────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .nav-link {
+    padding: 10px 8px;
+    font-size: .82rem;
+  }
+}
+
 @media (max-width: 1024px) {
+  .nav-menu { display: none; }
+  .hamburger { display: flex; }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 768px) {
   .section { padding: 52px 0; }
-  .nav-menu { display: none; }
-  .hamburger { display: flex; }
 
   .hero .container { grid-template-columns: 1fr; padding: 52px 20px; }
   .hero-form-card  { display: none; }
