@@ -1,7 +1,50 @@
 import { defineConfig } from 'vite';
-import { resolve } from 'path';
+import { resolve, dirname, relative } from 'path';
+import { readFileSync } from 'fs';
+
+function htmlSectionLoaderPlugin() {
+  return {
+    name: 'html-section-loader',
+    transformIndexHtml(html, ctx) {
+      let htmlPath = resolve(ctx.filename);
+      let rootDir = resolve(__dirname);
+      
+      // Normalize drive letters to uppercase on Windows to avoid path.relative bug
+      if (process.platform === 'win32') {
+        if (htmlPath.charAt(1) === ':') {
+          htmlPath = htmlPath.charAt(0).toUpperCase() + htmlPath.slice(1);
+        }
+        if (rootDir.charAt(1) === ':') {
+          rootDir = rootDir.charAt(0).toUpperCase() + rootDir.slice(1);
+        }
+      }
+
+      let relativePath = relative(dirname(htmlPath), rootDir).replace(/\\/g, '/');
+      
+      if (relativePath === '') {
+        relativePath = '.';
+      }
+
+      // Read header.html and footer.html
+      let headerContent = readFileSync(resolve(rootDir, 'header.html'), 'utf-8');
+      let footerContent = readFileSync(resolve(rootDir, 'footer.html'), 'utf-8');
+
+      // Replace ROOT_PATH placeholder in header and footer content with correct relative path
+      headerContent = headerContent.replace(/ROOT_PATH/g, relativePath);
+      footerContent = footerContent.replace(/ROOT_PATH/g, relativePath);
+
+      // Inject into html placeholders
+      let newHtml = html;
+      newHtml = newHtml.replace(/<!--\s*HEADER_PLACEHOLDER\s*-->/g, headerContent);
+      newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
+
+      return newHtml;
+    }
+  };
+}
 
 export default defineConfig({
+  plugins: [htmlSectionLoaderPlugin()],
   build: {
     rollupOptions: {
       input: {
