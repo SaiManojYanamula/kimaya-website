@@ -6,8 +6,19 @@ function htmlSectionLoaderPlugin() {
   return {
     name: 'html-section-loader',
     transformIndexHtml(html, ctx) {
-      const htmlPath = ctx.filename;
-      const rootDir = resolve(__dirname);
+      let htmlPath = resolve(ctx.filename);
+      let rootDir = resolve(__dirname);
+      
+      // Normalize drive letters to uppercase on Windows to avoid path.relative bug
+      if (process.platform === 'win32') {
+        if (htmlPath.charAt(1) === ':') {
+          htmlPath = htmlPath.charAt(0).toUpperCase() + htmlPath.slice(1);
+        }
+        if (rootDir.charAt(1) === ':') {
+          rootDir = rootDir.charAt(0).toUpperCase() + rootDir.slice(1);
+        }
+      }
+
       let relativePath = relative(dirname(htmlPath), rootDir).replace(/\\/g, '/');
       
       if (relativePath === '') {
