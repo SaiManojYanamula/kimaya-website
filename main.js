@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initScrollReveal();
   initHeaderScroll();
   initMobileSubMenus();
-  initHeroCarousel();
+  initBannerCarousel();
 });
 
 /* ── GLOBAL IMAGE FALLBACK ─────────────────────────────────── */
@@ -243,12 +243,12 @@ function showFieldError(field, msg) {
   }, 3000);
 }
 
-/* ── HERO CAROUSEL ─────────────────────────────────────────── */
-function initHeroCarousel() {
-  var carousel = document.querySelector('.hero-carousel');
+/* ── PROMOTIONAL BANNER CAROUSEL ───────────────────────────── */
+function initBannerCarousel() {
+  var carousel = document.querySelector('.banner-carousel');
   if (!carousel) return;
 
-  var slides = carousel.querySelectorAll('.hero-slide');
+  var slides = carousel.querySelectorAll('.banner-slide');
   var indicators = carousel.querySelectorAll('.indicator');
   var prevBtn = carousel.querySelector('.carousel-control.prev');
   var nextBtn = carousel.querySelector('.carousel-control.next');

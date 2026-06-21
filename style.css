@@ -1008,47 +1008,59 @@ footer {
   .services-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* ── HERO BACKGROUND CAROUSEL ─────────────────────────────── */
-.hero-carousel {
-  position: absolute;
-  inset: 0;
+/* ── PROMOTIONAL BANNER CAROUSEL ───────────────────────────── */
+.banner-carousel-section {
+  width: 100%;
+  background: #fbf9f9;
+  padding: 40px 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.banner-carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+.banner-carousel-inner {
+  position: relative;
   width: 100%;
   height: 100%;
-  z-index: 1;
 }
-.hero-carousel-inner {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-.hero-slide {
+.banner-slide {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   opacity: 0;
-  transition: opacity 0.8s ease-in-out;
+  visibility: hidden;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
 }
-.hero-slide.active {
-  opacity: 0.35;
+.banner-slide.active {
+  opacity: 1;
+  visibility: visible;
 }
-.hero-slide img {
+.banner-slide img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
 }
-.carousel-control {
+.banner-carousel .carousel-control {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1057,18 +1069,18 @@ footer {
   transition: all 0.3s ease;
   backdrop-filter: blur(4px);
 }
-.carousel-control:hover {
+.banner-carousel .carousel-control:hover {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
 }
-.carousel-control.prev {
+.banner-carousel .carousel-control.prev {
   left: 24px;
 }
-.carousel-control.next {
+.banner-carousel .carousel-control.next {
   right: 24px;
 }
-.carousel-indicators {
+.banner-carousel .carousel-indicators {
   position: absolute;
   bottom: 24px;
   left: 50%;
@@ -1077,26 +1089,44 @@ footer {
   gap: 8px;
   z-index: 10;
 }
-.carousel-indicators .indicator {
+.banner-carousel .carousel-indicators .indicator {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.4);
+  background: rgba(0, 0, 0, 0.2);
   cursor: pointer;
   transition: all 0.3s ease;
 }
-.carousel-indicators .indicator.active {
+.banner-carousel .carousel-indicators .indicator.active {
   background: var(--primary);
   transform: scale(1.2);
   width: 24px;
   border-radius: 5px;
 }
 
-@media (max-width: 768px) {
-  .carousel-control {
-    display: none;
+@media (max-width: 1240px) {
+  .banner-carousel-section {
+    padding: 30px 20px;
   }
-  .carousel-indicators {
+}
+
+@media (max-width: 768px) {
+  .banner-carousel {
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+  }
+  .banner-carousel .carousel-control {
+    width: 36px;
+    height: 36px;
+  }
+  .banner-carousel .carousel-control.prev {
+    left: 8px;
+  }
+  .banner-carousel .carousel-control.next {
+    right: 8px;
+  }
+  .banner-carousel .carousel-indicators {
     bottom: 12px;
   }
 }
+
