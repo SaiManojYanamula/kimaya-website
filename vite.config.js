@@ -6,6 +6,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        doctors: resolve(__dirname, 'doctors/index.html'),
         polypRemoval: resolve(__dirname, 'hysteroscopy/polyp-removal/index.html'),
         submucousFibroid: resolve(__dirname, 'hysteroscopy/submucous-fibroid-removal/index.html'),
         septumRemoval: resolve(__dirname, 'hysteroscopy/septum-removal/index.html'),
