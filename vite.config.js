@@ -1,10 +1,31 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname, relative } from 'path';
-import { readFileSync } from 'fs';
+import { readFileSync, copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs';
+
+function copyDir(src, dest) {
+  if (!existsSync(src)) return;
+  const stats = statSync(src);
+  if (stats.isDirectory()) {
+    if (!existsSync(dest)) {
+      mkdirSync(dest, { recursive: true });
+    }
+    const files = readdirSync(src);
+    for (const file of files) {
+      copyDir(resolve(src, file), resolve(dest, file));
+    }
+  } else {
+    const destDir = dirname(dest);
+    if (!existsSync(destDir)) {
+      mkdirSync(destDir, { recursive: true });
+    }
+    copyFileSync(src, dest);
+  }
+}
 
 function htmlSectionLoaderPlugin() {
   return {
     name: 'html-section-loader',
+    enforce: 'pre',
     transformIndexHtml(html, ctx) {
       let htmlPath = resolve(ctx.filename);
       let rootDir = resolve(__dirname);
@@ -39,6 +60,15 @@ function htmlSectionLoaderPlugin() {
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
 
       return newHtml;
+    },
+    closeBundle() {
+      const rootDir = resolve(__dirname);
+      const distDir = resolve(rootDir, 'dist');
+      
+      // Copy images and assets directories to build output (dist) so that
+      // dynamically injected/referenced paths work correctly.
+      copyDir(resolve(rootDir, 'images'), resolve(distDir, 'images'));
+      copyDir(resolve(rootDir, 'assets'), resolve(distDir, 'assets'));
     }
   };
 }
