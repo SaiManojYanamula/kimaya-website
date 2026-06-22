@@ -99,7 +99,13 @@ export default defineConfig({
         lapUrineIncontinence: resolve(__dirname, 'Laparoscopy/urine-incontinence/index.html'),
         lapPelvicReconstruction: resolve(__dirname, 'Laparoscopy/pelvic-reconstruction/index.html'),
         lapMullerianAnomalies: resolve(__dirname, 'Laparoscopy/mullerian-anomalies/index.html'),
-        lapGynecCancers: resolve(__dirname, 'Laparoscopy/gynec-cancers/index.html')
+        lapGynecCancers: resolve(__dirname, 'Laparoscopy/gynec-cancers/index.html'),
+        cgLaserVaginalRejuvenation: resolve(__dirname, 'Cosmetic-Gynecology-CG/laser-vaginal-rejuvenation/index.html'),
+        cgElectromagneticKegelChair: resolve(__dirname, 'Cosmetic-Gynecology-CG/electromagnetic-kegel-chair/index.html'),
+        cgPrpStressUrinaryIncontinence: resolve(__dirname, 'Cosmetic-Gynecology-CG/prp-stress-urinary-incontinence/index.html'),
+        cgPrpLabialAugmentation: resolve(__dirname, 'Cosmetic-Gynecology-CG/prp-labial-augmentation/index.html'),
+        cgLabioplasty: resolve(__dirname, 'Cosmetic-Gynecology-CG/labioplasty/index.html'),
+        cgHymenoplasty: resolve(__dirname, 'Cosmetic-Gynecology-CG/hymenoplasty/index.html')
       }
     }
   }
