@@ -59,10 +59,28 @@
 <!-- ═══════════════════════════════════════════════════════════
      FERTILITY SERVICES BANNER
 ═══════════════════════════════════════════════════════════════ -->
-<section class="fertility-services-banner-section" style="padding: 40px 0; background: var(--white);">
-  <div class="container" style="text-align: center;">
-    <img src="/fertility-help/image/5.png" alt="Fertility Services Banner" style="width: 100%; max-width: 1125px; height: auto; border-radius: var(--radius); box-shadow: var(--shadow);">
-  </div>
+<style>
+  .fertility-services-banner-section {
+    position: relative;
+    height: 450px;
+    overflow: hidden;
+    width: 100%;
+  }
+  .fertility-services-banner-section img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 25%;
+    display: block;
+  }
+  @media (max-width: 768px) {
+    .fertility-services-banner-section {
+      height: 250px;
+    }
+  }
+</style>
+<section class="fertility-services-banner-section">
+  <img src="/fertility-help/image/5.png" alt="Fertility Services Banner">
 </section>
 
 <!-- ═══════════════════════════════════════════════════════════
