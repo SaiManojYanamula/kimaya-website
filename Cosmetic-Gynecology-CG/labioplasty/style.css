@@ -1,0 +1,148 @@
+@import "../../style.css";
+
+/* ── SURGERY DETAILS LAYOUT (Modular CSS) ─────────────────── */
+.surgery-detail-section {
+  padding: 40px 0 90px;
+  background: var(--white);
+}
+.breadcrumbs {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  margin-bottom: 32px;
+  color: var(--text-muted);
+}
+.breadcrumbs a,
+.breadcrumbs span:not(.separator):not(.current) {
+  color: var(--primary);
+  font-weight: 500;
+  transition: var(--transition);
+}
+.breadcrumbs a:hover {
+  color: var(--primary-dk);
+  text-decoration: underline;
+}
+.breadcrumbs .separator {
+  margin: 0 8px;
+  color: var(--text-muted);
+  font-weight: normal;
+}
+.breadcrumbs .current {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.surgery-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.surgery-badge {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary-lt);
+  color: var(--primary);
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.surgery-badge i {
+  margin-right: 6px;
+  font-size: 0.8rem;
+}
+
+.surgery-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2rem, 3.5vw, 2.6rem);
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+.surgery-title span {
+  color: var(--primary);
+}
+
+.surgery-desc {
+  font-size: 0.95rem;
+  color: var(--text);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.surgery-advantages {
+  margin-top: 36px;
+}
+.advantages-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 20px;
+}
+.advantages-list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.advantages-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+.advantages-list li i {
+  color: var(--primary);
+  font-size: 1.15rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+.advantages-list li span {
+  font-family: 'Open Sans', sans-serif;
+}
+
+.surgery-image-container {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  background: var(--white);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 380px;
+}
+.surgery-detail-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
+}
+
+#header {
+  background: var(--white);
+  box-shadow: 0 4px 12px rgba(0,0,0,.07);
+  z-index: 2000;
+}
+
+@media (max-width: 768px) {
+  .surgery-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .surgery-image-container {
+    min-height: 280px;
+  }
+  .nav-menu { display: none; }
+  .hamburger { display: flex; }
+}
