@@ -167,7 +167,7 @@ function initCounters() {
 /* ── SCROLL REVEAL ────────────────────────────────────────── */
 function initScrollReveal() {
   var elements = document.querySelectorAll(
-    '.service-card, .treatment-card, .blog-card, .why-point, .stat-card, .step'
+    '.service-card, .treatment-card, .blog-card, .why-point, .stat-card, .step, .welcome-lead, .welcome-feature, .welcome-visual'
   );
   if (!elements.length) return;
 
