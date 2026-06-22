@@ -26,76 +26,6 @@
 
 
 <!-- ═══════════════════════════════════════════════════════════
-     HERO
-═══════════════════════════════════════════════════════════════ -->
-<section class="hero" id="home">
-  <img class="hero-bg-img" src="assets/2025-12/Bannerse_nova.webp" alt="Nova IVF Fertility banner" onerror="this.src='https://picsum.photos/seed/hospital/1400/600';this.onerror=null;">
-  <div class="container">
-    <div class="hero-content">
-      <span class="hero-badge">🏆 India's #1 Fertility Clinic</span>
-      <h1 class="hero-title">
-        India's Most Trusted<br><span>Fertility Experts</span><br>Since 2008
-      </h1>
-      <p class="hero-desc">
-        Advanced IVF, IUI, ICSI & complete fertility care across 80+ centres in India. Personalised treatment plans with India's highest success rates.
-      </p>
-      <div class="hero-ctas">
-        <a href="https://medicsprime.in/digivisit/#/appointment/7859621" target="_blank" class="btn btn-white">
-          <i class="fas fa-calendar-check"></i> Book Appointment
-        </a>
-        <a href="tel:9550001640" class="btn btn-outline" style="border-color:rgba(255,255,255,.6);color:#fff;">
-          <i class="fas fa-phone-alt"></i> 9550001640
-        </a>
-      </div>
-      <div class="hero-stats">
-        <div class="hero-stat"><div class="num">80+</div><div class="lbl">IVF Centres</div></div>
-        <div class="hero-stat"><div class="num">100K+</div><div class="lbl">Babies Born</div></div>
-        <div class="hero-stat"><div class="num">550+</div><div class="lbl">Expert Doctors</div></div>
-        <div class="hero-stat"><div class="num">15+</div><div class="lbl">Cities</div></div>
-      </div>
-    </div>
-
-    <!-- Appointment Form -->
-    <div class="hero-form-card">
-      <h3>Request a Callback</h3>
-      <p>Our fertility experts will call you back within 24 hours.</p>
-      <form id="contactForm" onsubmit="handleFormSubmit(event)">
-        <div class="form-group">
-          <label for="name">Full Name *</label>
-          <input type="text" id="name" placeholder="Your name" required>
-        </div>
-        <div class="form-group">
-          <label for="phone">Mobile Number *</label>
-          <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required>
-        </div>
-        <div class="form-group">
-          <label for="city">Select City</label>
-          <select id="city">
-            <option value="">— Select City —</option>
-            <option>Delhi</option><option>Mumbai</option><option>Bengaluru</option>
-            <option>Chennai</option><option>Hyderabad</option><option>Ahmedabad</option>
-            <option>Pune</option><option>Kolkata</option><option>Jaipur</option>
-            <option>Surat</option><option>Coimbatore</option><option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="concern">Main Concern</label>
-          <select id="concern">
-            <option value="">— Select Concern —</option>
-            <option>IVF Treatment</option><option>IUI Treatment</option>
-            <option>ICSI</option><option>Egg Freezing</option>
-            <option>Male Infertility</option><option>Female Infertility</option>
-            <option>Other</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary form-submit">Get Free Consultation</button>
-        <p class="form-note">🔒 Your information is 100% private & secure.</p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════════════════════════════════
      PROMOTIONAL BANNER CAROUSEL
 ═══════════════════════════════════════════════════════════════ -->
 <section class="banner-carousel-section">
@@ -124,6 +54,151 @@
     </div>
   </div>
 </section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FERTILITY SERVICES
+═══════════════════════════════════════════════════════════════ -->
+<style>
+  .fertility-services-section {
+    background: url('fertility-help/image/background_fertiliy_baby.svg') no-repeat center top;
+    background-size: cover;
+    padding: 280px 20px 80px;
+    position: relative;
+  }
+  
+  @media (max-width: 992px) {
+    .fertility-services-section {
+      padding-top: 240px;
+    }
+  }
+  
+  @media (max-width: 768px) {
+    .fertility-services-section {
+      padding-top: 380px;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .fertility-services-section {
+      padding-top: 320px;
+    }
+  }
+
+  .fertility-services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 360px;
+    max-width: 1200px;
+    margin: auto;
+  }
+  
+  @media (max-width: 992px) {
+    .fertility-services-grid {
+      gap: 20px 240px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .fertility-services-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 480px;
+    }
+  }
+
+  .fertility-service-link {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 16px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 50px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+
+  .fertility-service-link:hover {
+    transform: translateY(-3px) scale(1.02);
+    background-color: rgba(162, 41, 83, 0.05);
+  }
+
+  .fertility-service-icon-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    background: transparent;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .fertility-service-link:hover .fertility-service-icon-circle {
+    transform: scale(1.08);
+    background-color: rgba(228, 199, 124, 0.3);
+  }
+
+  .fertility-service-text {
+    font-family: 'Poppins', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--primary);
+    transition: color 0.2s ease;
+  }
+
+  .fertility-service-link:hover .fertility-service-text {
+    color: var(--primary-dk);
+  }
+</style>
+
+<section class="fertility-services-section">
+  <div class="fertility-services-grid">
+
+      <a href="fertility-help/infertility-assessment/" class="fertility-service-link">
+          <div class="fertility-service-icon-circle">
+              📋
+          </div>
+          <div class="fertility-service-text">
+              Infertility Assessment
+          </div>
+      </a>
+
+      <a href="fertility-help/ivf-treatment/" class="fertility-service-link">
+          <div class="fertility-service-icon-circle">
+              🧪
+          </div>
+          <div class="fertility-service-text">
+              IVF Treatment
+          </div>
+      </a>
+
+      <a href="fertility-help/icsi-treatment/" class="fertility-service-link">
+          <div class="fertility-service-icon-circle">
+              💉
+          </div>
+          <div class="fertility-service-text">
+              ICSI Treatment
+          </div>
+      </a>
+
+      <a href="fertility-help/freezing-embryo-egg-or-sperm/" class="fertility-service-link">
+          <div class="fertility-service-icon-circle">
+              ❄️
+          </div>
+          <div class="fertility-service-text">
+              Egg & Embryo Freezing
+          </div>
+      </a>
+
+  </div>
+</section>
+
 
 <!-- ═══════════════════════════════════════════════════════════
      SERVICES STRIP
