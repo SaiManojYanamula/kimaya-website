@@ -46,9 +46,16 @@ function htmlSectionLoaderPlugin() {
         relativePath = '.';
       }
 
-      // Read header.html and footer.html
+      // Read header.html, footer.html and welcome.html
       let headerContent = readFileSync(resolve(rootDir, 'header.html'), 'utf-8');
       let footerContent = readFileSync(resolve(rootDir, 'footer.html'), 'utf-8');
+      
+      let welcomeContent = '';
+      const welcomePath = resolve(rootDir, 'home-page', 'welcome', 'welcome.html');
+      if (existsSync(welcomePath)) {
+        welcomeContent = readFileSync(welcomePath, 'utf-8');
+        welcomeContent = welcomeContent.replace(/ROOT_PATH/g, relativePath);
+      }
 
       // Replace ROOT_PATH placeholder in header and footer content with correct relative path
       headerContent = headerContent.replace(/ROOT_PATH/g, relativePath);
@@ -58,6 +65,7 @@ function htmlSectionLoaderPlugin() {
       let newHtml = html;
       newHtml = newHtml.replace(/<!--\s*HEADER_PLACEHOLDER\s*-->/g, headerContent);
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
+      newHtml = newHtml.replace(/<!--\s*WELCOME_PLACEHOLDER\s*-->/g, welcomeContent);
 
       return newHtml;
     },
