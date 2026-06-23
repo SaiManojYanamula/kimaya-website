@@ -3,73 +3,98 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Laser Vaginal Rejuvenation</title>
-  <meta name="description" content="Laser Vaginal Rejuvenation – a non‑invasive cosmetic gynecology procedure to restore vaginal health and aesthetics." />
+  <title>Laser Vaginal Rejuvenation | Kimaya</title>
+  <meta name="description" content="Non-surgical laser vaginal rejuvenation at Kimaya – restoring intimate wellness, comfort, and confidence." />
   <meta property="og:title" content="Laser Vaginal Rejuvenation" />
   <meta property="og:image" content="./laser-vaginal-rejuvenation.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
 <!-- HEADER_PLACEHOLDER -->
-
-  <main class="surgery-detail-section">
-    <div class="container">
-      <!-- Breadcrumbs -->
-      <div class="breadcrumbs">
-        <a href="ROOT_PATH/">Home</a>
-        <span class="separator">›</span>
-        <span>Cosmetic Gynecology</span>
-        <span class="separator">›</span>
-        <span class="current">Laser Vaginal Rejuvenation</span>
-      </div>
-
-      <!-- Grid Layout -->
-      <div class="surgery-detail-grid">
-        <!-- Left Column: Illustration -->
-        <div class="surgery-image-container">
-          <img class="surgery-detail-image" src="./laser-vaginal-rejuvenation.png" alt="Laser Vaginal Rejuvenation Medical Illustration" />
-        </div>
-
-        <!-- Right Column: Text Content -->
-        <div class="surgery-detail-content">
-          <span class="surgery-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Laser Vaginal Rejuvenation</span>
-          <h1 class="surgery-title">Laser Vaginal <span>Rejuvenation</span></h1>
-          
-          <p class="surgery-desc">
-            Laser Vaginal Rejuvenation is a state-of-the-art, non-surgical treatment designed to restore vaginal health, elasticity, and comfort. Using advanced laser technology, the procedure gently heats the tissue to stimulate collagen production and improve blood circulation.
-          </p>
-          <p class="surgery-desc">
-            This quick, in-clinic treatment is highly effective for addressing changes due to natural aging, childbirth, or hormonal shifts, helping women reclaim their confidence and intimate wellness.
-          </p>
-
-          <div class="surgery-advantages">
-            <h3 class="advantages-title">Key Benefits of Laser Vaginal Rejuvenation:</h3>
-            <ul class="advantages-list">
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Minimally Invasive</strong> — A quick, comfortable procedure performed in-office with zero downtime or recovery period.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Improved Elasticity & Tightness</strong> — Promotes natural collagen and elastin remodeling to enhance tissue tone.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Relief from Intimate Dryness</strong> — Enhances blood supply and lubrication to resolve discomfort and irritation.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Fast & Effective Results</strong> — Noticeable improvements in comfort and tone can be felt within just a few sessions.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<main class="surgery-detail-section">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="ROOT_PATH/">Home</a>
+      <span class="separator">›</span>
+      <span>Cosmetic Gynecology</span>
+      <span class="separator">›</span>
+      <span class="current">Laser Vaginal Rejuvenation</span>
     </div>
-  </main>
-
+    <div class="surgery-detail-grid">
+      <div class="surgery-image-container">
+        <img class="surgery-detail-image" src="./laser-vaginal-rejuvenation.png" alt="Laser Vaginal Rejuvenation Medical Illustration" />
+      </div>
+      <div class="surgery-detail-content" id="cg-intro"></div>
+    </div>
+    <div class="surgery-extended-content" id="cg-sections" style="margin-top:64px"></div>
+  </div>
+</main>
 <!-- FOOTER_PLACEHOLDER -->
-  <script type="module" src="../../main.js"></script>
+<script type="module" src="../../main.js"></script>
+<script type="module">
+import { renderCGPage } from '../cg-page-renderer.js';
+renderCGPage({
+  badge:    { icon: 'fa-solid fa-wand-magic-sparkles', text: 'Non-Surgical Vaginal Tightening' },
+  title:    { main: 'Laser Vaginal', span: 'Rejuvenation' },
+  subtitle: 'Restoring Intimate Wellness, Confidence & Comfort ❤️',
+  intro: {
+    description: 'At Kimaya Gynec and Fertility Center, many women experience concerns like:',
+    points: [
+      'Vaginal looseness after childbirth',
+      'Reduced vaginal tightness',
+      'Mild urine leakage',
+      'Vaginal dryness & reduced sensation during intimacy'
+    ],
+    belief: [
+      '✨ Intimate wellness is a genuine part of women\'s healthcare',
+      '✨ Women deserve comfortable, confidential, and judgment-free care ❤️'
+    ],
+    tagline: '🩺 "Helping the vaginal tissues regain support, hydration, and elasticity naturally." 😄'
+  },
+  sections: [
+    {
+      type: 'feature-tiles',
+      title: 'Common Non-Surgical Vaginal Tightening Treatments',
+      tiles: [
+        { icon: '🔥', heading: 'Laser Vaginal Tightening', body: 'Stimulates collagen remodeling, tissue tightening, and vaginal rejuvenation. Triggers the body\'s natural collagen repair system.' },
+        { icon: '⚡', heading: 'Radiofrequency (RF)', body: 'Controlled heat energy to stimulate collagen, improve tone and hydration. Non-surgical, no cuts, minimal downtime.' },
+        { icon: '🧬', heading: 'HIFU Ultrasound', body: 'Focused ultrasound energy to stimulate tissue tightening internally and promote collagen remodeling. Non-invasive, quick recovery.' },
+        { icon: '🩸', heading: 'PRP Therapy', body: 'Uses the patient\'s own platelets to improve tissue healing, support collagen production, and improve vaginal health.' },
+        { icon: '💪', heading: 'EMS Pelvic Therapy', body: 'Electromagnetic pelvic floor therapy to strengthen pelvic floor muscles and improve mild urinary leakage.' }
+      ]
+    },
+    {
+      type: 'two-cards',
+      topBorder: false,
+      cards: [
+        {
+          title: 'Is the Procedure Painful?',
+          checks: ['Minimal discomfort', 'Little to no downtime'],
+          body: 'Temporary: mild warmth, mild spotting, or temporary sensitivity. Most women resume routine activities the same day or within 24 hours.',
+          extra: '📅 Many women may require 2–3 sessions for optimal results.'
+        },
+        {
+          title: 'Can it Help Urine Leakage?',
+          body: 'Sometimes yes ❤️ Mild stress urinary incontinence may improve because some treatments improve tissue support, strengthen pelvic floor function, and improve vaginal tone.',
+          warning: '⚠️ Severe urinary incontinence may require specialized urogynecology evaluation.'
+        }
+      ]
+    }
+  ],
+  myths: [
+    { myth: 'Only surgery can improve vaginal laxity.', fact: 'Many women benefit from non-surgical vaginal tightening treatments.' },
+    { myth: 'These procedures are purely cosmetic.', fact: 'Some treatments may also improve urinary symptoms and pelvic support.' },
+    { myth: 'Recovery takes months.', fact: 'Most non-surgical treatments involve minimal downtime.' }
+  ],
+  whyKimaya: [
+    'Complete confidentiality & privacy',
+    'Advanced non-surgical technologies',
+    'Women-centered counseling',
+    'Compassionate recovery guidance'
+  ],
+  kimayaTagline: 'At Kimaya, we believe women deserve confident, comfortable, and dignified intimate wellness care ❤️',
+  cta: { body: 'If you are experiencing vaginal looseness, mild urine leakage, pelvic floor weakness, or post-childbirth intimate concerns, Dr. Samhitha Alukur and the Kimaya team are here to guide you.' }
+});
+</script>
 </body>
 </html>

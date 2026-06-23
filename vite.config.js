@@ -111,10 +111,14 @@ export default defineConfig({
         lapGynecCancers: resolve(__dirname, 'Laparoscopy/gynec-cancers/index.html'),
         cgLaserVaginalRejuvenation: resolve(__dirname, 'Cosmetic-Gynecology-CG/laser-vaginal-rejuvenation/index.html'),
         cgElectromagneticKegelChair: resolve(__dirname, 'Cosmetic-Gynecology-CG/electromagnetic-kegel-chair/index.html'),
-        cgPrpStressUrinaryIncontinence: resolve(__dirname, 'Cosmetic-Gynecology-CG/prp-stress-urinary-incontinence/index.html'),
         cgPrpLabialAugmentation: resolve(__dirname, 'Cosmetic-Gynecology-CG/prp-labial-augmentation/index.html'),
         cgLabioplasty: resolve(__dirname, 'Cosmetic-Gynecology-CG/labioplasty/index.html'),
-        cgHymenoplasty: resolve(__dirname, 'Cosmetic-Gynecology-CG/hymenoplasty/index.html')
+        cgHymenoplasty: resolve(__dirname, 'Cosmetic-Gynecology-CG/hymenoplasty/index.html'),
+        cgClitoralHoodReduction: resolve(__dirname, 'Cosmetic-Gynecology-CG/clitoral-hood-reduction/index.html'),
+        cgOShotTreatment: resolve(__dirname, 'Cosmetic-Gynecology-CG/o-shot-g-shot-treatment/index.html'),
+        cgGShotTreatment: resolve(__dirname, 'Cosmetic-Gynecology-CG/g-shot-treatment/index.html'),
+        cgLowLibido: resolve(__dirname, 'Cosmetic-Gynecology-CG/low-libido/index.html'),
+        cgVaginismus: resolve(__dirname, 'Cosmetic-Gynecology-CG/vaginismus/index.html')
       }
     }
   }

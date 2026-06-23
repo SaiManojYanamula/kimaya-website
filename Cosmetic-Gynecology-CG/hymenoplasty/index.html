@@ -3,73 +3,117 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hymenoplasty</title>
-  <meta name="description" content="Hymenoplasty is a minimally invasive procedure to reconstruct or repair the hymen for cultural or personal reasons." />
-  <meta property="og:title" content="Hymenoplasty" />
+  <title>Hymenoplasty (Hymen Repair Surgery) | Kimaya</title>
+  <meta name="description" content="Hymenoplasty at Kimaya – a confidential, respectful, and judgment-free cosmetic gynecology procedure for hymen reconstruction." />
+  <meta property="og:title" content="Hymenoplasty (Hymen Repair Surgery)" />
   <meta property="og:image" content="./hymenoplasty.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
 <!-- HEADER_PLACEHOLDER -->
-
-  <main class="surgery-detail-section">
-    <div class="container">
-      <!-- Breadcrumbs -->
-      <div class="breadcrumbs">
-        <a href="ROOT_PATH/">Home</a>
-        <span class="separator">›</span>
-        <span>Cosmetic Gynecology</span>
-        <span class="separator">›</span>
-        <span class="current">Hymenoplasty</span>
-      </div>
-
-      <!-- Grid Layout -->
-      <div class="surgery-detail-grid">
-        <!-- Left Column: Illustration -->
-        <div class="surgery-image-container">
-          <img class="surgery-detail-image" src="./hymenoplasty.png" alt="Hymenoplasty Medical Illustration" />
-        </div>
-
-        <!-- Right Column: Text Content -->
-        <div class="surgery-detail-content">
-          <span class="surgery-badge"><i class="fa-solid fa-heart"></i> Hymenoplasty Surgery</span>
-          <h1 class="surgery-title">Hymenoplasty <span>Procedure</span></h1>
-          
-          <p class="surgery-desc">
-            Hymenoplasty is a delicate, minimally invasive surgical procedure performed to reconstruct or repair the hymen. The procedure is typically chosen for personal, cultural, or aesthetic reasons, and is carried out with the highest degree of medical confidentiality and care.
-          </p>
-          <p class="surgery-desc">
-            Our specialized gynecological surgeons reconstruct the hymen using fine, dissolvable sutures. This quick, outpatient surgery ensures minimal discomfort, low procedural risk, and a very smooth, private recovery.
-          </p>
-
-          <div class="surgery-advantages">
-            <h3 class="advantages-title">Key Advantages of Hymenoplasty:</h3>
-            <ul class="advantages-list">
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Quick & Convenient</strong> — Typically completed in under 45 minutes in a day-care setting.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Minimal Discomfort</strong> — Performed under local anesthesia or light sedation with rapid post-op healing.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Preserves Personal Choice</strong> — Allows women to maintain their personal, traditional, or cultural values safely.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Low Risk & Self-Dissolving Sutures</strong> — Uses micro-sutures that dissolve naturally, eliminating the need for suture removal.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<main class="surgery-detail-section">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="ROOT_PATH/">Home</a>
+      <span class="separator">›</span>
+      <span>Cosmetic Gynecology</span>
+      <span class="separator">›</span>
+      <span class="current">Hymenoplasty</span>
     </div>
-  </main>
-
+    <div class="surgery-detail-grid">
+      <div class="surgery-image-container">
+        <img class="surgery-detail-image" src="./hymenoplasty.png" alt="Hymenoplasty Medical Illustration" />
+      </div>
+      <div class="surgery-detail-content" id="cg-intro"></div>
+    </div>
+    <div class="surgery-extended-content" id="cg-sections" style="margin-top:64px"></div>
+  </div>
+</main>
 <!-- FOOTER_PLACEHOLDER -->
-  <script type="module" src="../../main.js"></script>
+<script type="module" src="../../main.js"></script>
+<script type="module">
+import { renderCGPage } from '../cg-page-renderer.js';
+renderCGPage({
+  badge:    { icon: 'fa-solid fa-ribbon', text: 'Confidential & Respectful Care' },
+  title:    { main: 'Hymenoplasty', span: '(Hymen Repair Surgery)' },
+  subtitle: 'A Personal Choice, Handled with Privacy, Care & Confidence ❤️',
+  intro: {
+    description: 'At Kimaya Gynec and Fertility Center, we understand that some women may consider:',
+    points: [
+      'Hymen repair surgery',
+      'Hymen reconstruction',
+      'Virginity restoration procedures'
+    ],
+    beliefHeading: 'At Kimaya, we believe:',
+    belief: [
+      '✨ Every woman deserves respectful, non-judgmental, confidential care',
+      '✨ This is a deeply personal decision ❤️'
+    ],
+    tagline: '🩺 "A delicate reconstructive procedure designed to restore the hymenal tissue." 😄'
+  },
+  sections: [
+    {
+      type: 'two-cards',
+      cards: [
+        {
+          title: 'What is Hymenoplasty?',
+          body: 'Hymenoplasty (also called hymen repair surgery, hymen reconstruction, or hymenorrhaphy) is a cosmetic gynecological procedure designed to repair or reconstruct the hymen — a thin membrane near the vaginal opening.',
+          body2: 'The hymen may stretch or tear due to physical activities, sports, tampon use, cycling, or intimacy.',
+          note: '👉 The hymen naturally varies in shape among women. Some women are born with little or no hymenal tissue ❤️'
+        },
+        {
+          title: 'Why Do Women Consider It?',
+          list: [
+            'Cultural or religious reasons',
+            'Personal or emotional reasons',
+            'Relationship reasons',
+            'Rebuilding confidence after trauma'
+          ],
+          quote: '😔 "A deeply personal decision that deserves non-judgmental, compassionate care."'
+        }
+      ]
+    },
+    {
+      type: 'full-card',
+      title: 'Procedure, Safety & Recovery',
+      cols: [
+        {
+          heading: 'How is it Performed?',
+          body: 'Hymenoplasty involves careful surgical suturing or reconstruction of existing hymenal tissue. Performed under local or light sedation anesthesia on a daycare basis.',
+          quote: '🩺 "A gentle reconstructive procedure using fine surgical sutures." 😄'
+        },
+        {
+          heading: 'Duration & Recovery',
+          list: [
+            '⏱️ 30–60 minutes, same-day procedure',
+            'Mild swelling, spotting, or tenderness for 1–2 weeks',
+            'Avoid strenuous activity for 2 weeks',
+            'Avoid intercourse for 4–6 weeks'
+          ]
+        },
+        {
+          heading: 'Is it Safe?',
+          body: 'Generally safe under proper medical supervision. Possible minor risks include infection, bleeding, or incomplete healing. Proper aftercare is very important.',
+          extra: '✅ Complete confidentiality is maintained at all times.'
+        }
+      ]
+    }
+  ],
+  myths: [
+    { myth: 'Hymenoplasty is a major surgery.', fact: 'It is a minor, daycare procedure under local anesthesia.' },
+    { myth: 'There is a "standard" hymen appearance.', fact: 'The hymen naturally varies greatly in shape and size among women.' },
+    { myth: 'Women should be judged for choosing this procedure.', fact: 'Every woman deserves respectful, confidential, and non-judgmental healthcare ❤️' }
+  ],
+  whyKimaya: [
+    'Complete confidentiality & privacy',
+    'Non-judgmental, compassionate consultation',
+    'Experienced women\'s healthcare specialists',
+    'Comfortable, respectful clinical environment',
+    'Ethical and empathetic care'
+  ],
+  kimayaTagline: 'At Kimaya, we believe every woman deserves respectful, dignified, and confidential intimate healthcare ❤️',
+  cta: { body: 'If you are considering hymenoplasty for personal, cultural, or emotional reasons, Dr. Samhitha Alukur and the Kimaya team are here to guide you with complete confidentiality, compassion, and professional women\'s healthcare support.' }
+});
+</script>
 </body>
 </html>
