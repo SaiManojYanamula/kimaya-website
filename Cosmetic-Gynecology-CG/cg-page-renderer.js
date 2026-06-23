@@ -5,7 +5,7 @@
  *        renderCGPage(config);
  */
 
-const APPOINTMENT_URL = 'https://medicsprime.in/digivisit/#/appointment/7859621';
+const APPOINTMENT_URL = '#';
 
 export function renderCGPage(config) {
   const introEl = document.getElementById('cg-intro');
