@@ -3,73 +3,123 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Labioplasty</title>
-  <meta name="description" content="Labioplasty is a surgical procedure to reshape and reduce the labia minora for aesthetic and functional improvement." />
-  <meta property="og:title" content="Labioplasty" />
+  <title>Labiaplasty – Intimate Aesthetic Care | Kimaya</title>
+  <meta name="description" content="Labiaplasty at Kimaya Gynec and Fertility Center – a cosmetic gynecology procedure to restore comfort, confidence, and intimate wellness." />
+  <meta property="og:title" content="Labiaplasty – Intimate Aesthetic Care" />
   <meta property="og:image" content="./labioplasty.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
 <!-- HEADER_PLACEHOLDER -->
-
-  <main class="surgery-detail-section">
-    <div class="container">
-      <!-- Breadcrumbs -->
-      <div class="breadcrumbs">
-        <a href="ROOT_PATH/">Home</a>
-        <span class="separator">›</span>
-        <span>Cosmetic Gynecology</span>
-        <span class="separator">›</span>
-        <span class="current">Labioplasty</span>
-      </div>
-
-      <!-- Grid Layout -->
-      <div class="surgery-detail-grid">
-        <!-- Left Column: Illustration -->
-        <div class="surgery-image-container">
-          <img class="surgery-detail-image" src="./labioplasty.png" alt="Labioplasty Medical Illustration" />
-        </div>
-
-        <!-- Right Column: Text Content -->
-        <div class="surgery-detail-content">
-          <span class="surgery-badge"><i class="fa-solid fa-scissors"></i> Labioplasty Surgery</span>
-          <h1 class="surgery-title">Labioplasty <span>Procedure</span></h1>
-          
-          <p class="surgery-desc">
-            Labioplasty is a specialized surgical procedure designed to reshape, resize, or reduce excess tissue of the labia minora. It is performed to alleviate physical discomfort, improve hygiene, and enhance overall aesthetic appearance.
-          </p>
-          <p class="surgery-desc">
-            Our expert surgeons use advanced, precise surgical techniques to ensure minimal tissue trauma, promoting rapid healing, natural-looking results, and a significant improvement in personal comfort and confidence.
-          </p>
-
-          <div class="surgery-advantages">
-            <h3 class="advantages-title">Key Advantages of Labioplasty:</h3>
-            <ul class="advantages-list">
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Reduced Physical Discomfort</strong> — Alleviates pulling, chafing, and irritation during sports, exercise, or wearing fitted clothing.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Enhanced Symmetry & Appearance</strong> — Creates a balanced, refined, and natural-looking contour.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Boosted Self-Confidence</strong> — Restores confidence, comfort, and peace of mind in intimate and daily activities.</span>
-              </li>
-              <li>
-                <i class="fa-solid fa-circle-check"></i>
-                <span><strong>Quick & Safe Healing</strong> — Performed as a day-care procedure under local anesthesia with a swift recovery timeline.</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+<main class="surgery-detail-section">
+  <div class="container">
+    <div class="breadcrumbs">
+      <a href="ROOT_PATH/">Home</a>
+      <span class="separator">›</span>
+      <span>Cosmetic Gynecology</span>
+      <span class="separator">›</span>
+      <span class="current">Labiaplasty</span>
     </div>
-  </main>
-
+    <div class="surgery-detail-grid">
+      <div class="surgery-image-container">
+        <img class="surgery-detail-image" src="./labioplasty.png" alt="Labiaplasty Medical Illustration" />
+      </div>
+      <div class="surgery-detail-content" id="cg-intro"></div>
+    </div>
+    <div class="surgery-extended-content" id="cg-sections" style="margin-top:64px"></div>
+  </div>
+</main>
 <!-- FOOTER_PLACEHOLDER -->
-  <script type="module" src="../../main.js"></script>
+<script type="module" src="../../main.js"></script>
+<script type="module">
+import { renderCGPage } from '../cg-page-renderer.js';
+renderCGPage({
+  badge:    { icon: 'fa-solid fa-scissors', text: 'Intimate Aesthetic Care' },
+  title:    { main: 'Labiaplasty', span: 'Surgery' },
+  subtitle: 'Restoring Comfort, Confidence & Intimate Wellness ❤️',
+  intro: {
+    description: 'At Kimaya Gynec and Fertility Center, many women experience concerns like:',
+    points: [
+      'Enlarged or uneven labia minora or majora',
+      'Discomfort while walking, exercising, or cycling',
+      'Irritation with tight clothing',
+      'Pain or discomfort during intimacy',
+      'Cosmetic or confidence-related concerns'
+    ],
+    belief: [
+      '✨ Every woman\'s body is unique and beautiful',
+      '✨ Intimate comfort matters',
+      '✨ Women deserve confidential, respectful, and judgment-free healthcare ❤️'
+    ],
+    tagline: 'Labiaplasty is a cosmetic gynecology procedure designed to reshape or reduce the labia for improved comfort, confidence, and functionality.'
+  },
+  sections: [
+    {
+      type: 'two-cards',
+      cards: [
+        {
+          title: 'What is Labiaplasty?',
+          body: 'A surgical procedure performed to reduce enlarged labia, improve symmetry, improve comfort, and enhance cosmetic appearance.',
+          note: '👉 Labial shapes and sizes naturally vary among women. There is no single "normal" appearance ❤️'
+        },
+        {
+          title: 'Why Do Women Consider It?',
+          list: [
+            'Discomfort during exercise & chafing while walking',
+            'Irritation, itching, or hygiene concerns',
+            'Discomfort or self-consciousness during intimacy',
+            'Aesthetic confidence concerns',
+            'Asymmetry or uneven appearance'
+          ],
+          quote: '😓 "Constant rubbing or pulling discomfort while doing daily activities."'
+        }
+      ]
+    },
+    {
+      type: 'full-card',
+      title: 'Procedure, Techniques & Recovery',
+      cols: [
+        {
+          heading: 'How is it Performed?',
+          body: 'Performed under local or general anesthesia. The surgeon carefully trims and reshapes excess labial tissue while preserving natural contours, sensation, and function.',
+          quote: '🩺 "Think of it like fine tailoring of delicate tissues." 😄'
+        },
+        {
+          heading: 'Surgical Techniques',
+          list: [
+            'Trim technique – removes excess tissue along the labial edge',
+            'Wedge technique – V-shaped tissue removal to preserve natural border',
+            'Laser-assisted for precision and minimal bleeding'
+          ]
+        },
+        {
+          heading: 'Duration & Recovery',
+          list: [
+            '⏱️ 45 minutes – 1.5 hours, daycare procedure',
+            'Mild swelling and bruising in the first week',
+            'Avoid strenuous activity for 2–3 weeks',
+            'Avoid intercourse for 4–6 weeks'
+          ],
+          warning: '⚠️ Final results visible after 3–6 months as swelling fully resolves.'
+        }
+      ]
+    }
+  ],
+  myths: [
+    { myth: 'Labiaplasty is purely cosmetic.', fact: 'Many women seek it for genuine discomfort, chafing, or hygiene concerns.' },
+    { myth: 'Recovery is very long and painful.', fact: 'Most women return to light activity within a week with minimal discomfort.' },
+    { myth: 'It affects sexual sensation.', fact: 'When performed correctly, sensation and function are preserved.' }
+  ],
+  whyKimaya: [
+    'Complete confidentiality & privacy',
+    'Personalized cosmetic gynecology care',
+    'Advanced minimally invasive techniques',
+    'Compassionate recovery guidance',
+    'Women-centered, judgment-free consultation'
+  ],
+  kimayaTagline: 'At Kimaya, we believe women deserve comfortable, confident, and dignified intimate wellness care ❤️',
+  cta: { body: 'If you are experiencing labial discomfort, chafing, irritation, or cosmetic concerns, Dr. Samhitha Alukur and the Kimaya team are here to guide you with compassionate, confidential, and professional women\'s healthcare support.' }
+});
+</script>
 </body>
 </html>
