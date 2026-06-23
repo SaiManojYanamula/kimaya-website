@@ -77,6 +77,7 @@ function htmlSectionLoaderPlugin() {
       // dynamically injected/referenced paths work correctly.
       copyDir(resolve(rootDir, 'images'), resolve(distDir, 'images'));
       copyDir(resolve(rootDir, 'assets'), resolve(distDir, 'assets'));
+      copyDir(resolve(rootDir, 'doctor-content'), resolve(distDir, 'doctor-content'));
     }
   };
 }

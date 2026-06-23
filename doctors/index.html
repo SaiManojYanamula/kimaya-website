@@ -19,266 +19,254 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="../style.css?v=456">
+  <style>
+    .doctor-profile-section {
+      margin-top: 15px;
+      padding: 20px 0 50px;
+      background: linear-gradient(180deg, var(--white) 0%, var(--grey-bg) 100%);
+    }
+    
+    .doctor-profile-wrapper {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    
+    @media (min-width: 992px) {
+      .doctor-profile-wrapper {
+        grid-template-columns: 400px 1fr;
+        gap: 60px;
+      }
+    }
+    
+    .doctor-image-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(162, 41, 83, 0.12);
+      border: 1px solid rgba(162, 41, 83, 0.15);
+      background: var(--white);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    
+    .doctor-image-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 50px rgba(162, 41, 83, 0.2);
+    }
+    
+    .doctor-main-image {
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .crop-top-white {
+      transform: scale(1.12);
+      transform-origin: bottom center;
+    }
+    
+    .doctor-profile-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .doctor-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--primary-dk);
+      line-height: 1.2;
+    }
+    
+    .doctor-tagline {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--accent);
+      border-bottom: 2px solid var(--primary-lt);
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+      letter-spacing: 0.2px;
+      line-height: 1.5;
+    }
+    
+    .doctor-bio-paragraphs {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    
+    .doctor-bio-paragraphs p {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--text);
+      text-align: justify;
+    }
+    
+    .doctor-highlight-quote {
+      margin-top: 15px;
+      padding: 20px 24px;
+      background: rgba(162, 41, 83, 0.05);
+      border-left: 5px solid var(--primary);
+      border-radius: 0 12px 12px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .doctor-highlight-quote span {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary-dk);
+      font-style: italic;
+    }
+    
+    .quote-icon {
+      font-size: 1.8rem;
+      color: var(--primary);
+      opacity: 0.3;
+    }
+    
+    .breadcrumb a {
+      color: var(--primary);
+      transition: color var(--transition);
+    }
+    .breadcrumb a:hover {
+      color: var(--primary-dk);
+      text-decoration: underline;
+    }
+    .breadcrumb-bar {
+      margin-top: 30px !important;
+    }
+    .breadcrumb {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: center !important;
+      flex-wrap: wrap !important;
+      gap: 8px !important;
+    }
+    .breadcrumb li {
+      display: flex !important;
+      align-items: center !important;
+    }
+    .breadcrumb li + li::before {
+      content: ">" !important;
+      color: #aaa !important;
+      font-size: 0.85rem !important;
+      margin: 0 4px !important;
+    }
+    
+    /* Alternate Doctor Layout (Image Right, Text Left on Desktop) */
+    @media (min-width: 992px) {
+      .alt-layout .doctor-profile-wrapper {
+        grid-template-columns: 1fr 400px;
+      }
+      .alt-layout .doctor-profile-image-col {
+        order: 2;
+      }
+      .alt-layout .doctor-profile-info-col {
+        order: 1;
+      }
+    }
+    
+    .doctor-profile-section.alt-layout {
+      margin-top: 0;
+      padding: 50px 0 70px;
+      background: linear-gradient(180deg, var(--grey-bg) 0%, var(--white) 100%);
+      border-top: 1px solid rgba(162, 41, 83, 0.05);
+    }
+  </style>
 </head>
 <body>
 
 <!-- HEADER_PLACEHOLDER -->
 
-
-
+<!-- ═══════════════════════════════════════════════════════════
+     BREADCRUMB
+     ═══════════════════════════════════════════════════════════ -->
 <div class="breadcrumb-bar">
   <div class="container">
     <ul class="breadcrumb">
-      <li>Home</li>
+      <li><a href="/">Home</a></li>
       <li class="active">Doctors</li>
     </ul>
   </div>
 </div>
 
-
-<section class="doctors-hero">
+<!-- ═══════════════════════════════════════════════════════════
+     DOCTOR DETAILED PROFILE SECTION
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section doctor-profile-section">
   <div class="container">
-    <div class="doctors-hero-content">
-      <span class="hero-badge">👨‍⚕️ 550+ Medical Experts Network</span>
-      <h1>Our Renowned Doctors & <span>Specialists</span></h1>
-      <p>Bringing together India's top fertility specialists, clinical embryologists, and compassionate counselors. We coordinate closely to deliver personalized protocols and help you achieve the highest success rates.</p>
+    <div class="doctor-profile-wrapper">
+      <div class="doctor-profile-image-col">
+        <div class="doctor-image-card">
+          <img src="../doctor-content/2.png" alt="Dr. Samhitha Alukur" class="doctor-main-image crop-top-white">
+        </div>
+      </div>
+      
+      <div class="doctor-profile-info-col">
+        <h1 class="doctor-name">Dr. Samhitha Alukur</h1>
+        <p class="doctor-tagline">Compassionate Healer | Fertility Expert | Women's Wellness Advocate</p>
+        
+        <div class="doctor-bio-paragraphs">
+          <p>With over a decade of dedicated experience in women's healthcare, Dr. Samhitha Alukur has established herself as one of the most trusted gynecologists and fertility specialists. Her mission goes beyond treating medical conditions—she is deeply committed to empowering women at every stage of life, from adolescence and reproductive years to motherhood and beyond.</p>
+          
+          <p>Driven by the belief that every woman deserves confidence, dignity, and access to advanced healthcare, Dr. Samhitha has helped create more than 1,000 happy parenthood journeys through personalized fertility care. She is equally passionate about enhancing women's quality of life through advanced Cosmetic Gynecology, having successfully performed and guided over 10,000 procedures aimed at improving comfort, confidence, and intimate wellness.</p>
+          
+          <p>Combining clinical excellence with genuine compassion, Dr. Samhitha offers evidence-based treatments using state-of-the-art technology while ensuring every patient feels heard, respected, and supported. Her patient-first approach has made her a trusted partner for women seeking fertility solutions, gynecological care, and holistic wellness.</p>
+        </div>
+        
+        <div class="doctor-highlight-quote">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <span>Empowering Women — From Adolescence to Motherhood and Beyond.</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-
-<section class="section doctors-section">
+<!-- ═══════════════════════════════════════════════════════════
+     DOCTOR DETAILED PROFILE SECTION - ALTERNATE LAYOUT
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section doctor-profile-section alt-layout">
   <div class="container">
-    
-    <!-- Filter Controls -->
-    <div class="doctors-controls-wrapper">
-      <div class="doctors-controls-card">
-        <div class="filter-tabs-wrapper">
-          <button class="filter-tab active" data-filter="all">All Doctors</button>
-          <button class="filter-tab" data-filter="ivf">IVF Specialists</button>
-          <button class="filter-tab" data-filter="icsi">ICSI Specialists</button>
-          <button class="filter-tab" data-filter="iui">IUI Specialists</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Category Informational Highlight -->
-    <div class="category-info-panel" id="categoryInfoPanel">
-      <div class="info-content active" id="info-all">
-        <h3>Our Core Fertility Specialties</h3>
-        <p>At Nova IVF Fertility, our specialists work in integrated clinical teams. From simple ovulation induction to advanced embryological micro-manipulation, we offer complete fertility solutions tailored to your unique biology. Use the filters above to find specialists in specific treatment areas.</p>
-      </div>
-      <div class="info-content" id="info-ivf">
-        <h3>In-Vitro Fertilisation (IVF) Specialists</h3>
-        <p>Our IVF specialists are clinical leaders in advanced reproductive technology. They design customized ovarian stimulation protocols, supervise embryology growth parameters, and perform precise ultrasound-guided embryo transfers to optimize success for complex infertility factors.</p>
-      </div>
-      <div class="info-content" id="info-icsi">
-        <h3>Intracytoplasmic Sperm Injection (ICSI) Specialists</h3>
-        <p>ICSI specialists focus on resolving severe male infertility factors (low count, poor motility, structural abnormalities). By injecting a single micro-selected sperm directly into a mature egg, they bypass natural barriers to achieve high fertilization rates.</p>
-      </div>
-      <div class="info-content" id="info-iui">
-        <h3>Intrauterine Insemination (IUI) Specialists</h3>
-        <p>IUI specialists focus on natural cycle tracking, ovulation induction, and precise timing. By delivering washed, high-concentration sperm directly into the uterine cavity, they provide a gentle and highly effective first-line option for couples.</p>
-      </div>
-    </div>
-
-    <!-- Doctors Grid -->
-    <div class="doctors-grid-wrapper" id="doctorsGrid">
-      
-      <!-- Doctor Card 1 -->
-      <div class="doctor-card" data-specialties="ivf" data-name="Sonia Malik" data-city="Delhi NCR">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2024-01/Dr.%20Sonia%20Malik%20%281%29_0.webp" alt="Dr. Sonia Malik" onerror="this.src='https://picsum.photos/seed/doc_sonia/300/350';this.onerror=null;">
-          <span class="tag-specialty">IVF Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Sonia Malik</h4>
-          <p class="doc-title">Chief Clinical Director</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 35+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Delhi NCR</span>
-          </div>
-          <p class="doc-desc">Pioneer in reproductive medicine, specializing in recurrent IVF failure, advanced laparoscopic surgeries, and reproductive endocrinology.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 2 -->
-      <div class="doctor-card" data-specialties="ivf,icsi" data-name="Jayesh Amin" data-city="Ahmedabad">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2024-07/Dr.Jayesh-Amin-1.jpg" alt="Dr. Jayesh Amin" onerror="this.src='https://picsum.photos/seed/doc_jayesh/300/350';this.onerror=null;">
-          <span class="tag-specialty">IVF & ICSI Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Jayesh Amin</h4>
-          <p class="doc-title">Clinical Director</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 25+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Ahmedabad</span>
-          </div>
-          <p class="doc-desc">Expert in managing male infertility, surgical sperm retrieval (TESE/PESA), and blastocyst transfers with high success rates.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 3 -->
-      <div class="doctor-card" data-specialties="iui" data-name="Mona Shroff" data-city="Mumbai">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2024-07/Dr.Mona-Shroff.jpg" alt="Dr. Mona Shroff" onerror="this.src='https://picsum.photos/seed/doc_mona/300/350';this.onerror=null;">
-          <span class="tag-specialty">IUI Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Mona Shroff</h4>
-          <p class="doc-title">Senior Consultant</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 20+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Mumbai</span>
-          </div>
-          <p class="doc-desc">Specializes in ovulation disorders, artificial insemination (IUI) protocols, and fertility-enhancing minimally invasive procedures.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 4 -->
-      <div class="doctor-card" data-specialties="ivf,iui" data-name="Avanthi" data-city="Bengaluru">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2025-10/Dr-Avanthi.png" alt="Dr. Avanthi" onerror="this.src='https://picsum.photos/seed/doc_avanthi/300/350';this.onerror=null;">
-          <span class="tag-specialty">IVF & IUI Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Avanthi</h4>
-          <p class="doc-title">Senior Fertility Consultant</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 15+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Bengaluru</span>
-          </div>
-          <p class="doc-desc">Renowned expert in ovarian rejuvenation, lifestyle factors in fertility, and managing low ovarian reserves (Low AMH).</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 5 -->
-      <div class="doctor-card" data-specialties="ivf,icsi" data-name="Divya Reddy" data-city="Hyderabad">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2025-01/Dr.-Divya-Reddy.png" alt="Dr. Divya Reddy" onerror="this.src='https://picsum.photos/seed/doc_divya/300/350';this.onerror=null;">
-          <span class="tag-specialty">IVF & ICSI Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Divya Reddy</h4>
-          <p class="doc-title">Consultant Fertility Specialist</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 12+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Hyderabad</span>
-          </div>
-          <p class="doc-desc">Expert in PGT-A genetic screening cycles, fertility preservation (egg freezing), and Intracytoplasmic Sperm Injection protocols.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 6 -->
-      <div class="doctor-card" data-specialties="ivf,iui" data-name="Amrita Singh" data-city="Kolkata">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2024-11/Dr-Amrita-Singh.jpg" alt="Dr. Amrita Singh" onerror="this.src='https://picsum.photos/seed/doc_amrita/300/350';this.onerror=null;">
-          <span class="tag-specialty">IVF & IUI Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Amrita Singh</h4>
-          <p class="doc-title">Fertility Consultant</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 10+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Kolkata</span>
-          </div>
-          <p class="doc-desc">Specializes in polycystic ovarian syndrome (PCOS) related infertility, ovulation induction, and successful donor egg cycles.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 7 -->
-      <div class="doctor-card" data-specialties="ivf" data-name="Ajantha Boopathi" data-city="Coimbatore">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2024-04/Dr.Ajantha-Boopathi.webp" alt="Dr. Ajantha Boopathi" onerror="this.src='https://picsum.photos/seed/doc_ajantha/300/350';this.onerror=null;">
-          <span class="tag-specialty">IVF Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Ajantha Boopathi</h4>
-          <p class="doc-title">Clinical Director</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 18+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Coimbatore</span>
-          </div>
-          <p class="doc-desc">Specializes in endometriosis-related fertility issues, self-cycle IVF, and advanced reproductive surgery techniques.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
-        </div>
-      </div>
-
-      <!-- Doctor Card 8 -->
-      <div class="doctor-card" data-specialties="icsi" data-name="Arpita Deb" data-city="Delhi NCR">
-        <div class="doc-img-wrapper">
-          <img src="../assets/2026-01/arpita-deb-square.webp" alt="Dr. Arpita Deb" onerror="this.src='https://picsum.photos/seed/doc_arpita/300/350';this.onerror=null;">
-          <span class="tag-specialty">ICSI Specialist</span>
-        </div>
-        <div class="doc-details">
-          <h4>Dr. Arpita Deb</h4>
-          <p class="doc-title">Consultant Reproductive Medicine</p>
-          <div class="doc-meta">
-            <span><i class="fas fa-briefcase"></i> 14+ Years Experience</span>
-            <span><i class="fas fa-map-marker-alt"></i> Delhi NCR</span>
-          </div>
-          <p class="doc-desc">Clinical specialist in physiological ICSI (PICSI), embryo biopsy techniques, and managing thin endometrium factors.</p>
-          <a href="#" class="btn btn-primary btn-book-doc">Book Appointment</a>
+    <div class="doctor-profile-wrapper">
+      <div class="doctor-profile-image-col">
+        <div class="doctor-image-card">
+          <img src="../doctor-content/3.png" alt="Dr. Juhul Patel" class="doctor-main-image">
         </div>
       </div>
       
+      <div class="doctor-profile-info-col">
+        <h2 class="doctor-name">Dr. Juhul Patel</h2>
+        <p class="doctor-tagline">Advanced Laparoscopic Pelvic Surgeon | Teacher of Teachers | Pioneer in Minimally Invasive Gynecology</p>
+        
+        <div class="doctor-bio-paragraphs">
+          <p>With an exceptional career dedicated to advancing gynecological surgery, Dr. Juhul Patel is recognized as one of India's leading laparoscopic gynec surgeons and surgical educators. His mission is to make complex gynecological surgeries safer, less painful, and more accessible through innovation, precision, and world-class surgical training.</p>
+          
+          <p>Having successfully performed more than 20,000 gynecological surgeries, Dr. Juhul Patel has earned a reputation for excellence in advanced laparoscopic procedures, complex hysterectomies, fertility-enhancing surgeries, myomectomies, endometriosis surgery, and urogynecology. His meticulous surgical technique and commitment to patient outcomes have transformed the lives of thousands of women across India and beyond.</p>
+          
+          <p>Beyond the operating room, Dr. Patel is passionately committed to sharing knowledge. Through Patel's Minimal Access Gynecology (PMAG), he has personally trained over 1,000 gynecologists in advanced laparoscopy, helping shape the next generation of minimally invasive surgeons. His expertise has been showcased in more than 60 national and international live surgical conferences, where he has demonstrated complex procedures and contributed to the advancement of gynecological endosurgery.</p>
+          
+          <p>Known for combining surgical mastery with compassionate patient care, Dr. Patel believes that every woman deserves access to advanced, evidence-based treatment delivered with safety, precision, and empathy.</p>
+        </div>
+        
+        <div class="doctor-highlight-quote">
+          <i class="fas fa-quote-left quote-icon"></i>
+          <span>Transforming Women's Health Through Precision Surgery, Education, and Innovation.</span>
+        </div>
+      </div>
     </div>
-
-
-
   </div>
 </section>
 
 <!-- FOOTER_PLACEHOLDER -->
   
-
-<!-- Page Specific Logic -->
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    var filterTabs = document.querySelectorAll('.filter-tab');
-    var doctorCards = document.querySelectorAll('.doctor-card');
-    
-    var currentFilter = 'all';
-
-    function filterDoctors() {
-      doctorCards.forEach(function (card) {
-        var specialties = card.getAttribute('data-specialties').toLowerCase().split(',');
-        var matchesTab = currentFilter === 'all' || specialties.includes(currentFilter);
-        
-        if (matchesTab) {
-          card.style.display = '';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // Tab Filtering
-    filterTabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        filterTabs.forEach(t => t.classList.remove('active'));
-        this.classList.add('active');
-        
-        currentFilter = this.getAttribute('data-filter');
-        
-        // Show/hide category description panels
-        var infoPanels = document.querySelectorAll('.category-info-panel .info-content');
-        infoPanels.forEach(p => p.classList.remove('active'));
-        var selectedPanel = document.getElementById('info-' + currentFilter);
-        if (selectedPanel) selectedPanel.classList.add('active');
-        
-        filterDoctors();
-      });
-    });
-  });
-</script>
 
 <!-- JS -->
 <script type="module" src="/main.js?v=456"></script>
