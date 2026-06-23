@@ -1,0 +1,81 @@
+<section class="fertility-services-banner-section" style="padding: 40px 0; background: var(--white);">
+  <div class="container" style="text-align: center; position: relative; max-width: 1125px; margin: 0 auto; padding: 0;">
+    <img src="ROOT_PATH/fertility-help/image/5.png" alt="Fertility Services Banner" style="width: 100%; height: auto; border-radius: var(--radius); box-shadow: var(--shadow); display: block;">
+    
+    <!-- Overlay Links Container -->
+    <div class="fertility-banner-links" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+      <!-- Icon 1: Clipboard -->
+      <a href="ROOT_PATH/fertility-help/infertility-assessment/" class="fertility-banner-link" style="top: 35.8%;">
+        Infertility Assessment
+      </a>
+      <!-- Icon 2: Star -->
+      <a href="ROOT_PATH/fertility-help/ivf-treatment/" class="fertility-banner-link" style="top: 47.5%;">
+        In-Vitro Fertilisation (IVF Treatment)
+      </a>
+      <!-- Icon 3: DNA -->
+      <a href="ROOT_PATH/fertility-help/genetic-testing-pgt/" class="fertility-banner-link" style="top: 60.3%;">
+        Genetic Testing (PGT)
+      </a>
+      <!-- Icon 4: Snowflake -->
+      <a href="ROOT_PATH/fertility-help/freezing-embryo-egg-or-sperm/" class="fertility-banner-link" style="top: 73.4%;">
+        Freezing (Egg, Sperm & Embryos)
+      </a>
+      <!-- Icon 5: Egg/Needle -->
+      <a href="ROOT_PATH/fertility-help/icsi-treatment/" class="fertility-banner-link" style="top: 86.5%;">
+        Intracytoplasmic Sperm Injection<br>(ICSI Treatment)
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .fertility-banner-link {
+    position: absolute;
+    left: 27%; /* Maintain distance from the icons */
+    transform: translateY(-50%);
+    color: var(--primary);
+    /* Fluid typography and spacing that scales perfectly with the container/viewport */
+    font-size: clamp(12px, 2.5vw, 28px);
+    font-weight: 600;
+    text-decoration: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    padding: clamp(8px, 1.2vw, 12px) clamp(16px, 2.5vw, 28px);
+    border-radius: clamp(16px, 2.8vw, 30px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    text-align: left;
+    max-width: 70%;
+    display: flex;
+    align-items: center;
+    border: 2px solid transparent;
+    line-height: 1.2;
+  }
+
+  .fertility-banner-link:hover {
+    background-color: var(--primary);
+    color: white;
+    transform: translateY(-50%) scale(1.02);
+    box-shadow: 0 6px 20px rgba(162, 41, 83, 0.3);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+  
+  /* For very wide screens where viewport > container */
+  @media (min-width: 1125px) {
+    .fertility-banner-link {
+      font-size: 28px;
+      padding: 12px 28px;
+      border-radius: 30px;
+    }
+  }
+
+  /* Ensure very small screens don't overflow */
+  @media (max-width: 480px) {
+    .fertility-banner-link {
+      left: 28%; /* Maintain distance on mobile */
+      font-size: 14px;
+      padding: 6px 10px;
+      border-radius: 12px;
+      max-width: 75%;
+    }
+  }
+</style>

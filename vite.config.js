@@ -46,18 +46,27 @@ function htmlSectionLoaderPlugin() {
         relativePath = '.';
       }
 
-      // Read header.html and footer.html
+      // Read header.html, footer.html, and Fertility Banner
       let headerContent = readFileSync(resolve(rootDir, 'header.html'), 'utf-8');
       let footerContent = readFileSync(resolve(rootDir, 'footer.html'), 'utf-8');
+      
+      let fertilityBannerContent = '';
+      try {
+        fertilityBannerContent = readFileSync(resolve(rootDir, 'home-page/Fertility/index.html'), 'utf-8');
+      } catch (e) {
+        // Optional component
+      }
 
-      // Replace ROOT_PATH placeholder in header and footer content with correct relative path
+      // Replace ROOT_PATH placeholder in content with correct relative path
       headerContent = headerContent.replace(/ROOT_PATH/g, relativePath);
       footerContent = footerContent.replace(/ROOT_PATH/g, relativePath);
+      fertilityBannerContent = fertilityBannerContent.replace(/ROOT_PATH/g, relativePath);
 
       // Inject into html placeholders
       let newHtml = html;
       newHtml = newHtml.replace(/<!--\s*HEADER_PLACEHOLDER\s*-->/g, headerContent);
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
+      newHtml = newHtml.replace(/<!--\s*FERTILITY_BANNER_PLACEHOLDER\s*-->/g, fertilityBannerContent);
 
       return newHtml;
     },
