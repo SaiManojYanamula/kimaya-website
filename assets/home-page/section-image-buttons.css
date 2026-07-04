@@ -52,7 +52,7 @@
   align-items: center;
   gap: 9px;
   text-decoration: none;
-  background: transparent;
+  background: rgba(255, 255, 255, 0.5);
   border: none;
   border-radius: 14px;
   padding: 18px 28px;
