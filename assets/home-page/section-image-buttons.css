@@ -10,27 +10,21 @@
   overflow: hidden;
 }
 
-/* ── Image wrapper — this is the full canvas ────────────── */
 .sib-image-wrapper {
   position: relative;
   width: 100%;
-  height: 680px;           /* tall enough to show full image */
 }
 
-/* ── Background image — fills the wrapper absolutely ─────── */
+/* ── Background image — scales naturally to show fully ────── */
 .sib-bg-image {
-  position: absolute;
-  inset: 0;
   width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
+  height: auto;
   display: block;
   transition: transform 0.8s ease;
   z-index: 0;
 }
 .sib-image-wrapper:hover .sib-bg-image {
-  transform: scale(1.02);
+  transform: scale(1.01);
 }
 
 /* ── Service list — absolute over the image ──────────────── */
@@ -124,9 +118,6 @@
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 992px) {
-  .sib-image-wrapper {
-    height: 580px;
-  }
   .sib-list {
     width: 62%;
     left: 4%;
@@ -134,9 +125,6 @@
 }
 
 @media (max-width: 480px) {
-  .sib-image-wrapper {
-    height: 700px;
-  }
   .sib-list {
     width: 80%;
     left: 4%;
