@@ -1,0 +1,80 @@
+<!-- ═══════════════════════════════════════════════════════════
+     GENERIC: SECTION IMAGE WITH BUTTONS
+     ─────────────────────────────────────────────────────────
+     HOW TO USE:
+       1. Replace DATA-SRC with your image path (use ROOT_PATH prefix).
+       2. Replace each button's href and label to match the target section.
+       3. Include section-image-buttons.css in the page <head>.
+     ─────────────────────────────────────────────────────────
+     CURRENT USE: Fertility Section
+       Image  → assets/home-page/Fertility/fertility_bg.png
+       Buttons → /fertility-help/* individual pages
+═══════════════════════════════════════════════════════════ -->
+
+<section class="sib-section">
+  <div class="sib-image-wrapper">
+
+    <!-- ── Background Image ──────────────────────────── -->
+    <img
+      src="ROOT_PATH/assets/home-page/Fertility/fertility_bg.png"
+      alt="Fertility Treatment at Kimaya"
+      class="sib-bg-image"
+      loading="lazy"
+    />
+
+    <!-- ── Gradient Overlay ──────────────────────────── -->
+    <div class="sib-overlay"></div>
+
+    <!-- ── Content Block ─────────────────────────────── -->
+    <div class="sib-content">
+
+      <!-- Section Label / Tag -->
+      <span class="sib-tag">Our Fertility Services</span>
+
+      <!-- Heading -->
+      <h2 class="sib-heading">
+        Advanced <span>Fertility</span> Treatments
+      </h2>
+
+      <!-- Sub-text -->
+      <p class="sib-subtext">
+        Comprehensive, compassionate care tailored to your journey—
+        from assessment to successful pregnancy.
+      </p>
+
+      <!-- ── Action Buttons ──────────────────────────── -->
+      <div class="sib-buttons">
+
+        <a href="ROOT_PATH/fertility-help/infertility-assessment/" class="sib-btn sib-btn--primary">
+          <i class="fas fa-search-plus"></i>
+          <span>Infertility Assessment</span>
+        </a>
+
+        <a href="ROOT_PATH/fertility-help/ivf-treatment/" class="sib-btn sib-btn--outline">
+          <i class="fas fa-dna"></i>
+          <span>IVF Treatment</span>
+        </a>
+
+        <a href="ROOT_PATH/fertility-help/icsi-treatment/" class="sib-btn sib-btn--outline">
+          <i class="fas fa-microscope"></i>
+          <span>ICSI Treatment</span>
+        </a>
+
+        <a href="ROOT_PATH/fertility-help/genetic-testing-pgt/" class="sib-btn sib-btn--outline">
+          <i class="fas fa-vial"></i>
+          <span>Genetic Testing (PGT)</span>
+        </a>
+
+        <a href="ROOT_PATH/fertility-help/freezing-embryo-egg-or-sperm/" class="sib-btn sib-btn--outline">
+          <i class="fas fa-snowflake"></i>
+          <span>Freezing Embryo / Egg / Sperm</span>
+        </a>
+
+      </div>
+      <!-- /sib-buttons -->
+
+    </div>
+    <!-- /sib-content -->
+
+  </div>
+</section>
