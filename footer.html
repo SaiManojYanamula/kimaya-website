@@ -8,19 +8,19 @@
         </p>
         <div class="footer-social">
           <a href="https://www.facebook.com/NovaIVFFertility/" target="_blank" aria-label="Facebook">
-            <img src="ROOT_PATH/assets/2025-09/facebook.png" alt="Facebook">
+            <i class="fa-brands fa-facebook-f"></i>
           </a>
           <a href="https://twitter.com/nova_ivf" target="_blank" aria-label="Twitter">
-            <img src="ROOT_PATH/assets/2025-09/twitter.png" alt="Twitter">
+            <i class="fa-brands fa-twitter"></i>
           </a>
           <a href="https://www.instagram.com/novaivffertility/" target="_blank" aria-label="Instagram">
-            <img src="ROOT_PATH/assets/2025-09/socia.png" alt="Instagram">
+            <i class="fa-brands fa-instagram"></i>
           </a>
           <a href="https://www.youtube.com/user/NovaIVIFertility" target="_blank" aria-label="YouTube">
-            <img src="ROOT_PATH/assets/2025-09/youtub.png" alt="YouTube">
+            <i class="fa-brands fa-youtube"></i>
           </a>
           <a href="https://in.linkedin.com/company/nova-ivf-fertility" target="_blank" aria-label="LinkedIn">
-            <img src="ROOT_PATH/assets/2025-09/linkedin.png" alt="LinkedIn">
+            <i class="fa-brands fa-linkedin-in"></i>
           </a>
         </div>
       </div>
@@ -41,8 +41,8 @@
       </div>
       <div class="footer-col">
         <h5>Contact Us</h5>
-        <a href="tel:9550001640">📞 9550001640</a>
-        <a href="#">📅 Book Appointment</a>
+        <a href="tel:9550001640"><i class="fa-solid fa-phone"></i> 9550001640</a>
+        <a href="#" class="btn-appt-trigger"><i class="fa-solid fa-calendar-check" style="margin-right: 6px;"></i> Book Appointment</a>
         <a href="https://wa.me/919550001640" target="_blank"><img src="ROOT_PATH/assets/2026-02/wtsapp.png" alt="WhatsApp" style="display:inline;width:18px;height:18px;margin-right:6px;vertical-align:middle;">WhatsApp Us</a>
       </div>
     </div>
@@ -55,6 +55,61 @@
 
 <!-- Mobile sticky CTA -->
 <div class="mobile-sticky-cta">
-  <a href="tel:9550001640"><i class="fas fa-phone-alt"></i> Call Us</a>
-  <a href="#"><i class="fas fa-calendar-check"></i> Book Appointment</a>
+  <a href="tel:9550001640"><i class="fa-solid fa-phone"></i> Call Us</a>
+  <a href="#" class="btn-appt-trigger"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+</div>
+
+<!-- Appointment Booking Modal Overlay -->
+<div class="appt-modal-overlay" id="apptModal">
+  <div class="appt-modal-container">
+    <button class="appt-modal-close" id="apptModalClose" aria-label="Close modal">&times;</button>
+    <div class="appt-modal-header">
+      <h3>Request an Appointment</h3>
+      <p>Fill out the details below to book your appointment with our top specialists.</p>
+    </div>
+
+    <form class="appt-modal-form" id="apptForm">
+      <!-- Doctor Selector Dropdown -->
+      <div class="appt-form-group">
+        <label for="apptDoctor">Select Specialist Doctor</label>
+        <div class="input-icon-wrapper">
+          <i class="fa-solid fa-user-md input-icon"></i>
+          <select id="apptDoctor" name="doctor_name" required>
+            <option value="Dr. Samhitha Alukur">Dr. Samhitha Alukur</option>
+            <option value="Dr. Juhul Patel">Dr. Juhul Patel</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Basic Details Fields -->
+      <div class="appt-form-group">
+        <label for="apptName">Full Name</label>
+        <div class="input-icon-wrapper">
+          <i class="fa-solid fa-user input-icon"></i>
+          <input type="text" id="apptName" name="name" placeholder="Enter your full name" required>
+        </div>
+      </div>
+
+      <div class="appt-form-group">
+        <label for="apptPhone">Phone Number</label>
+        <div class="input-icon-wrapper">
+          <i class="fa-solid fa-phone input-icon"></i>
+          <input type="tel" id="apptPhone" name="phone" placeholder="Enter your phone number" required>
+        </div>
+      </div>
+
+      <div class="appt-form-group">
+        <label for="apptDate">Preferred Appointment Date</label>
+        <div class="input-icon-wrapper">
+          <i class="fa-solid fa-calendar-days input-icon"></i>
+          <input type="date" id="apptDate" name="date" required>
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary appt-submit-btn" id="apptSubmitBtn">
+        <span>Confirm Appointment</span>
+        <i class="fa-solid fa-arrow-right-long button-icon"></i>
+      </button>
+    </form>
+  </div>
 </div>
