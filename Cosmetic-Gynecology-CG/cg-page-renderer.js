@@ -7,16 +7,46 @@
 
 const APPOINTMENT_URL = '#';
 
+function stripEmojis(str) {
+  if (typeof str !== 'string') return str;
+  return str
+    .replace(/[\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD00-\uDFFF]/g, '')
+    .replace(/[❤️😄✨🩺🔥⚡🧬🩸💪🧠🎨😴😔⚠️👉]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function sanitizeConfig(obj, keyName) {
+  if (keyName === 'icon') {
+    return obj;
+  }
+  if (typeof obj === 'string') {
+    return stripEmojis(obj);
+  } else if (Array.isArray(obj)) {
+    return obj.map(item => sanitizeConfig(item, keyName));
+  } else if (obj !== null && typeof obj === 'object') {
+    const newObj = {};
+    for (const key in obj) {
+      if (obj.hasOwnProperty(key)) {
+        newObj[key] = sanitizeConfig(obj[key], key);
+      }
+    }
+    return newObj;
+  }
+  return obj;
+}
+
 export function renderCGPage(config) {
+  const sanitizedConfig = sanitizeConfig(config);
   const introEl = document.getElementById('cg-intro');
   const sectionsEl = document.getElementById('cg-sections');
 
-  if (introEl) introEl.innerHTML = buildIntro(config);
+  if (introEl) introEl.innerHTML = buildIntro(sanitizedConfig);
 
   if (sectionsEl) {
-    let html = (config.sections || []).map(buildSection).join('');
-    html += buildMythsKimaya(config.myths || [], config.whyKimaya || [], config.kimayaTagline || '');
-    html += buildCTA(config.cta || {});
+    let html = (sanitizedConfig.sections || []).map(buildSection).join('');
+    html += buildMythsKimaya(sanitizedConfig.myths || [], sanitizedConfig.whyKimaya || [], sanitizedConfig.kimayaTagline || '');
+    html += buildCTA(sanitizedConfig.cta || {});
     sectionsEl.innerHTML = html;
   }
 }
@@ -38,7 +68,6 @@ function buildIntro(c) {
     : '';
 
   return `
-    <span class="surgery-badge"><i class="${c.badge.icon}"></i> ${c.badge.text}</span>
     <h1 class="surgery-title">${c.title.main} <span>${c.title.span}</span></h1>
     <p class="surgery-desc" style="font-weight:600;color:var(--primary);font-size:1.1rem;margin-bottom:24px">${c.subtitle}</p>
     <h3 class="advantages-title" style="font-size:1.2rem">Introduction</h3>

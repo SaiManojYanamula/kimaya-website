@@ -1,14 +1,7 @@
 {
+  "cleanUrls": true,
   "rewrites": [
-    { "source": "/laparoscopy/hysterectomy/(.*)", "destination": "/Laparoscopy/hysterectomy/$1" },
-    { "source": "/laparoscopy/endometriosis/(.*)", "destination": "/Laparoscopy/endometriosis/$1" },
-    { "source": "/laparoscopy/ovarian-cysts/(.*)", "destination": "/Laparoscopy/ovarian-cysts/$1" },
-    { "source": "/laparoscopy/uterine-fibroid/(.*)", "destination": "/Laparoscopy/uterine-fibroid/$1" },
-    { "source": "/laparoscopy/urogynecology/(.*)", "destination": "/Laparoscopy/urogynecology/$1" },
-    { "source": "/laparoscopy/prolapse-uterus/(.*)", "destination": "/Laparoscopy/prolapse-uterus/$1" },
-    { "source": "/laparoscopy/urine-incontinence/(.*)", "destination": "/Laparoscopy/urine-incontinence/$1" },
-    { "source": "/laparoscopy/pelvic-reconstruction/(.*)", "destination": "/Laparoscopy/pelvic-reconstruction/$1" },
-    { "source": "/laparoscopy/mullerian-anomalies/(.*)", "destination": "/Laparoscopy/mullerian-anomalies/$1" },
-    { "source": "/laparoscopy/gynec-cancers/(.*)", "destination": "/Laparoscopy/gynec-cancers/$1" }
+    { "source": "/laparoscopy/:path*", "destination": "/Laparoscopy/:path*" },
+    { "source": "/cosmetic-gynecology-cg/:path*", "destination": "/Cosmetic-Gynecology-CG/:path*" }
   ]
 }
