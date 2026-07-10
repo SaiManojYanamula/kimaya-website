@@ -404,24 +404,46 @@ function initApptModal() {
       submitBtn.innerHTML = '<span>Processing request...</span> <i class="fa-solid fa-spinner fa-spin button-icon"></i>';
       submitBtn.disabled = true;
 
-      setTimeout(function () {
-        submitBtn.innerHTML = '<span>✅ Request Confirmed!</span>';
-        submitBtn.style.background = '#28a745';
-        submitBtn.style.borderColor = '#28a745';
-        
-        // Custom confirmation alert info
-        var successMessage = 'Appointment requested successfully!\n\nDoctor: ' + doctorName + '\nPatient: ' + nameInput.value.trim() + '\nPhone: ' + phoneVal + '\nDate: ' + dateInput.value.trim();
-        
-        setTimeout(function () {
-          alert(successMessage);
-          form.reset();
-          submitBtn.innerHTML = origTxt;
-          submitBtn.disabled = false;
-          submitBtn.style.background = '';
-          submitBtn.style.borderColor = '';
-          closeModal();
-        }, 800);
-      }, 1500);
+      // ── POST to Google Apps Script ───────────────────────────
+      var APPS_SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          doctor_name: doctorName,
+          name:        nameInput.value.trim(),
+          phone:       phoneVal,
+          date:        dateInput.value.trim()
+        })
+      })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (data.status === 'success') {
+          submitBtn.innerHTML = '<span>✅ Request Confirmed!</span>';
+          submitBtn.style.background = '#28a745';
+          submitBtn.style.borderColor = '#28a745';
+
+          var successMessage = 'Appointment requested successfully!\n\nDoctor: ' + doctorName + '\nPatient: ' + nameInput.value.trim() + '\nPhone: ' + phoneVal + '\nDate: ' + dateInput.value.trim();
+
+          setTimeout(function () {
+            alert(successMessage);
+            form.reset();
+            submitBtn.innerHTML = origTxt;
+            submitBtn.disabled = false;
+            submitBtn.style.background = '';
+            submitBtn.style.borderColor = '';
+            closeModal();
+          }, 800);
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      })
+      .catch(function (err) {
+        submitBtn.innerHTML = origTxt;
+        submitBtn.disabled = false;
+        alert('Something went wrong. Please try again.\n' + err.message);
+      });
     });
   }
 }
