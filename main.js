@@ -404,46 +404,44 @@ function initApptModal() {
       submitBtn.innerHTML = '<span>Processing request...</span> <i class="fa-solid fa-spinner fa-spin button-icon"></i>';
       submitBtn.disabled = true;
 
-      // ── POST to Google Apps Script ───────────────────────────
-      var APPS_SCRIPT_URL = 'PASTE_YOUR_WEB_APP_URL_HERE';
+      // ── Submit to Google Apps Script (GET via hidden iframe — no CORS issues) ──
+      var APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbw54LyJrPltl3R_qMeoFcsYxJfwx4nkdHvbbVW5IPN8vjnb-SPC4kaO3_QAKd-j2uHB/exec';
 
-      fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          doctor_name: doctorName,
-          name:        nameInput.value.trim(),
-          phone:       phoneVal,
-          date:        dateInput.value.trim()
-        })
-      })
-      .then(function (res) { return res.json(); })
-      .then(function (data) {
-        if (data.status === 'success') {
-          submitBtn.innerHTML = '<span>✅ Request Confirmed!</span>';
-          submitBtn.style.background = '#28a745';
-          submitBtn.style.borderColor = '#28a745';
+      // Build query string with all form fields
+      var params = new URLSearchParams();
+      params.append('doctor_name', doctorName);
+      params.append('name', nameInput.value.trim());
+      params.append('phone', phoneVal);
+      params.append('date', dateInput.value.trim());
+      params.append('website', 'kimayahospitals.com');
 
-          var successMessage = 'Appointment requested successfully!\n\nDoctor: ' + doctorName + '\nPatient: ' + nameInput.value.trim() + '\nPhone: ' + phoneVal + '\nDate: ' + dateInput.value.trim();
+      // Use hidden iframe GET request — bypasses all CORS and redirect issues
+      var iframe = document.createElement('iframe');
+      iframe.style.display = 'none';
+      iframe.src = APPS_SCRIPT_URL + '?' + params.toString();
+      document.body.appendChild(iframe);
 
-          setTimeout(function () {
-            alert(successMessage);
-            form.reset();
-            submitBtn.innerHTML = origTxt;
-            submitBtn.disabled = false;
-            submitBtn.style.background = '';
-            submitBtn.style.borderColor = '';
-            closeModal();
-          }, 800);
-        } else {
-          throw new Error(data.message || 'Submission failed');
-        }
-      })
-      .catch(function (err) {
-        submitBtn.innerHTML = origTxt;
-        submitBtn.disabled = false;
-        alert('Something went wrong. Please try again.\n' + err.message);
-      });
+      // Show success after GAS processes (fire-and-forget)
+      setTimeout(function () {
+        submitBtn.innerHTML = '<span>✅ Request Confirmed!</span>';
+        submitBtn.style.background = '#28a745';
+        submitBtn.style.borderColor = '#28a745';
+
+        var successMessage = 'Appointment requested successfully!\n\nDoctor: ' + doctorName + '\nPatient: ' + nameInput.value.trim() + '\nPhone: ' + phoneVal + '\nDate: ' + dateInput.value.trim();
+
+        setTimeout(function () {
+          alert(successMessage);
+          form.reset();
+          submitBtn.innerHTML = origTxt;
+          submitBtn.disabled = false;
+          submitBtn.style.background = '';
+          submitBtn.style.borderColor = '';
+          closeModal();
+
+          // Cleanup
+          if (iframe.parentNode) document.body.removeChild(iframe);
+        }, 800);
+      }, 2000);
     });
   }
 }
