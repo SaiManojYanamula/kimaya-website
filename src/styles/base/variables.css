@@ -1,0 +1,16 @@
+/* ── CSS Variables ─────────────────────────────────────── */
+:root {
+  --primary: #a22953;
+  --primary-dk: #7d1f42;
+  --primary-lt: #f4e0e8;
+  --accent: #e8457a;
+  --dark: #1a1a2e;
+  --text: #3b3b3b;
+  --text-muted: #777;
+  --white: #ffffff;
+  --grey-bg: #f9f5f7;
+  --border: #e5e5e5;
+  --shadow: 0 4px 24px rgba(162, 41, 83, .10);
+  --radius: 12px;
+  --transition: .3s ease;
+}

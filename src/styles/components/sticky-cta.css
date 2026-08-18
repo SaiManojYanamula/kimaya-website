@@ -1,0 +1,37 @@
+/* ── STICKY MOBILE CTA ────────────────────────────────────── */
+.mobile-sticky-cta {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--primary);
+  z-index: 800;
+  padding: 12px 20px;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-sticky-cta a {
+  flex: 1;
+  text-align: center;
+  color: var(--white);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: .88rem;
+  padding: 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .15);
+  transition: var(--transition);
+}
+
+.mobile-sticky-cta a:hover {
+  background: rgba(255, 255, 255, .25);
+}
+
+@media (max-width: 768px) {
+  .mobile-sticky-cta {
+    display: flex;
+  }
+}
