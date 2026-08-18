@@ -1,0 +1,76 @@
+/* ── HEADER ──────────────────────────────────────────────── */
+#header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: var(--white);
+  box-shadow: 0 2px 16px rgba(0, 0, 0, .08);
+}
+
+.header-top {
+  background: var(--primary);
+  color: var(--white);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.header-top .container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 20px;
+}
+
+.header-top a {
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-top a:hover {
+  color: rgba(255, 255, 255, .8);
+}
+
+.header-top .pkg-badge {
+  background: var(--white);
+  color: var(--primary);
+  padding: 3px 14px;
+  border-radius: 50px;
+  font-weight: 700;
+}
+
+.header-top .btn-appt {
+  background: var(--white);
+  color: var(--primary) !important;
+  padding: 6px 18px;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: .82rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition);
+}
+
+.header-top .btn-appt:hover {
+  background: var(--primary-lt);
+}
+
+.header-top .btn-appt img {
+  width: 16px;
+  height: 16px;
+}
+
+.header-main .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logo img {
+  height: 60px;
+  width: auto;
+}

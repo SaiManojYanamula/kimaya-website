@@ -1,0 +1,57 @@
+/* ── NOTICE BANNER ────────────────────────────────────────── */
+.notice-banner {
+  background: #fff3cd;
+  border-top: 2px solid #ffc107;
+  padding: 12px 0;
+  position: sticky;
+  bottom: 0;
+  z-index: 900;
+}
+
+.notice-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.notice-icon {
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.notice-text {
+  font-size: .83rem;
+  color: #856404;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.notice-text-inner {
+  display: inline-block;
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.notice-close {
+  font-size: 1.2rem;
+  color: #856404;
+  flex-shrink: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .notice-banner {
+    bottom: 60px;
+  }
+}

@@ -1,0 +1,54 @@
+/* ── MOBILE MENU ──────────────────────────────────────────── */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: var(--white);
+  z-index: 1100;
+  overflow-y: auto;
+  padding: 80px 24px 40px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-menu.open {
+  display: flex;
+}
+
+.mobile-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  font-size: 1.8rem;
+  color: var(--dark);
+  cursor: pointer;
+}
+
+.mobile-nav-item>a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--dark);
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-sub {
+  padding-left: 16px;
+  display: none;
+}
+
+.mobile-sub.open {
+  display: block;
+}
+
+.mobile-sub a {
+  display: block;
+  padding: 10px 0;
+  font-size: .9rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--border);
+}

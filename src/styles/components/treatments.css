@@ -1,0 +1,57 @@
+/* ── TREATMENTS ───────────────────────────────────────────── */
+.treatments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.treatment-card {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.treatment-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-6px);
+}
+
+.treatment-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.treatment-info {
+  padding: 22px;
+}
+
+.treatment-info h4 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.treatment-info p {
+  font-size: .87rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.treatment-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: .85rem;
+  margin-top: 14px;
+  transition: var(--transition);
+}
+
+.treatment-link:hover {
+  gap: 10px;
+}
