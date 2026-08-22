@@ -22,17 +22,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="./src/styles/main.css">
-  <link rel="stylesheet" href="./src/styles/pages/home-desktop-block.css">
 </head>
 
 <body>
-
-  <!-- TEMPORARY: desktop under-development notice (homepage only) -->
-  <div class="desktop-block-overlay">
-    <img src="./images/logoasa.png" alt="Kimaya Gynec and Fertility Center">
-    <h1>We're under development</h1>
-    <p>Please visit us on mobile view, or check back again soon.</p>
-  </div>
 
   <!-- HEADER_PLACEHOLDER -->
 
@@ -86,8 +78,11 @@
     <div class="sib-image-wrapper">
 
       <!-- Full background image -->
-      <img src="assets/home-page/Fertility/fertility1_bg.png" alt="Fertility Treatment at Kimaya" class="sib-bg-image"
-        loading="lazy" />
+      <picture>
+        <source media="(min-width: 769px)" srcset="assets/home-page/Fertility/fertility-desktop.png">
+        <img src="assets/home-page/Fertility/fertility1_bg.png" alt="Fertility Treatment at Kimaya" class="sib-bg-image"
+          loading="lazy" />
+      </picture>
 
       <!-- Clickable service list overlaid on image -->
       <div class="sib-list">
@@ -134,8 +129,11 @@
     <div class="sib-image-wrapper">
 
       <!-- Full background image -->
-      <img src="assets/home-page/gynocology/cosmic-gynecology1.png" alt="Cosmetic Gynecology at Kimaya"
-        class="sib-bg-image" loading="lazy" />
+      <picture>
+        <source media="(min-width: 769px)" srcset="assets/home-page/gynocology/gynec-desktop.png">
+        <img src="assets/home-page/gynocology/cosmic-gynecology1.png" alt="Cosmetic Gynecology at Kimaya"
+          class="sib-bg-image" loading="lazy" />
+      </picture>
 
       <!-- Clickable service list overlaid on image -->
       <div class="sib-list">
@@ -206,8 +204,11 @@
     <div class="sib-image-wrapper">
 
       <!-- Full background image -->
-      <img src="assets/home-page/laparoscopy/laparoscopy.png" alt="Laparoscopy at Kimaya" class="sib-bg-image"
-        loading="lazy" />
+      <picture>
+        <source media="(min-width: 769px)" srcset="assets/home-page/laparoscopy/laproscopic-desktop.png">
+        <img src="assets/home-page/laparoscopy/laparoscopy.png" alt="Laparoscopy at Kimaya" class="sib-bg-image"
+          loading="lazy" />
+      </picture>
 
       <!-- Clickable service list overlaid on image -->
       <div class="sib-list">
@@ -284,8 +285,11 @@
     <div class="sib-image-wrapper">
 
       <!-- Full background image -->
-      <img src="assets/home-page/Hysteroscopy/Hysteroscopy.png" alt="Hysteroscopy at Kimaya" class="sib-bg-image"
-        loading="lazy" />
+      <picture>
+        <source media="(min-width: 769px)" srcset="assets/home-page/Hysteroscopy/Hysteroscopy-desktop.png">
+        <img src="assets/home-page/Hysteroscopy/Hysteroscopy.png" alt="Hysteroscopy at Kimaya" class="sib-bg-image"
+          loading="lazy" />
+      </picture>
 
       <!-- Clickable service list overlaid on image -->
       <div class="sib-list">

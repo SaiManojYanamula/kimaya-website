@@ -140,3 +140,100 @@
     font-size: 0.82rem;
   }
 }
+
+/* ── Desktop artwork (Fertility / Gynecology / Hysteroscopy) ──────
+   These images place the title top-left and the photo on the right,
+   leaving open space in the lower-left for the button grid.
+   Laparoscopy has no desktop artwork yet, so it keeps the default
+   (mobile-image) .sib-list layout above regardless of viewport. ── */
+@media (min-width: 769px) {
+  .sib-image-wrapper picture {
+    display: block;
+    width: 100%;
+  }
+
+  .sib-fertility .sib-list,
+  .sib-hysteroscopy .sib-list {
+    top: auto;
+    bottom: 7%;
+    left: 5%;
+    width: 44%;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .sib-gynecology .sib-list {
+    top: auto;
+    bottom: 5%;
+    left: 4%;
+    width: 48%;
+    transform: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  /* Laparoscopy's desktop image is a full-bleed photo (no built-in
+     empty panel like the others), so its list is anchored to the
+     image's lower edge over the plain surgical-drape area instead
+     of the lower-left corner — but every chip below uses the exact
+     same look as the other three sections. */
+  .sib-laparoscopy .sib-list {
+    top: auto;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
+  .sib-fertility .sib-item,
+  .sib-hysteroscopy .sib-item {
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  .sib-gynecology .sib-item,
+  .sib-laparoscopy .sib-item {
+    padding: 10px 10px;
+    gap: 6px;
+  }
+
+  .sib-fertility .sib-icon,
+  .sib-hysteroscopy .sib-icon {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 0.9rem;
+  }
+
+  .sib-gynecology .sib-icon,
+  .sib-laparoscopy .sib-icon {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    font-size: 0.78rem;
+  }
+
+  .sib-fertility .sib-name,
+  .sib-hysteroscopy .sib-name {
+    font-size: 0.76rem;
+  }
+
+  .sib-gynecology .sib-name,
+  .sib-laparoscopy .sib-name {
+    font-size: 0.66rem;
+  }
+
+  .sib-fertility .sib-arrow,
+  .sib-hysteroscopy .sib-arrow,
+  .sib-gynecology .sib-arrow,
+  .sib-laparoscopy .sib-arrow {
+    display: none;
+  }
+}
