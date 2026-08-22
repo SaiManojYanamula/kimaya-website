@@ -175,13 +175,31 @@
     gap: 8px;
   }
 
+  /* Laparoscopy's desktop image is a full-bleed photo (no built-in
+     empty panel like the others), so its list is anchored to the
+     image's lower edge over the plain surgical-drape area instead
+     of the lower-left corner — but every chip below uses the exact
+     same look as the other three sections. */
+  .sib-laparoscopy .sib-list {
+    top: auto;
+    bottom: 4%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 92%;
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+
   .sib-fertility .sib-item,
   .sib-hysteroscopy .sib-item {
     padding: 12px 14px;
     gap: 8px;
   }
 
-  .sib-gynecology .sib-item {
+  .sib-gynecology .sib-item,
+  .sib-laparoscopy .sib-item {
     padding: 10px 10px;
     gap: 6px;
   }
@@ -194,7 +212,8 @@
     font-size: 0.9rem;
   }
 
-  .sib-gynecology .sib-icon {
+  .sib-gynecology .sib-icon,
+  .sib-laparoscopy .sib-icon {
     width: 30px;
     height: 30px;
     min-width: 30px;
@@ -206,50 +225,15 @@
     font-size: 0.76rem;
   }
 
-  .sib-gynecology .sib-name {
+  .sib-gynecology .sib-name,
+  .sib-laparoscopy .sib-name {
     font-size: 0.66rem;
   }
 
   .sib-fertility .sib-arrow,
   .sib-hysteroscopy .sib-arrow,
-  .sib-gynecology .sib-arrow {
+  .sib-gynecology .sib-arrow,
+  .sib-laparoscopy .sib-arrow {
     display: none;
-  }
-
-  /* Laparoscopy desktop artwork is a full-bleed OR photo with no
-     empty panel to overlay buttons on, so the list sits below the
-     image as a normal-flow strip instead of an absolute overlay. */
-  .sib-laparoscopy {
-    background: var(--grey-bg);
-  }
-
-  .sib-laparoscopy .sib-list {
-    position: static;
-    transform: none;
-    width: 92%;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 28px 0 40px;
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 12px;
-  }
-
-  .sib-laparoscopy .sib-item {
-    background: var(--white);
-    border: 1.5px solid var(--border);
-    padding: 14px 16px;
-    gap: 8px;
-  }
-
-  .sib-laparoscopy .sib-icon {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    font-size: 0.9rem;
-  }
-
-  .sib-laparoscopy .sib-name {
-    font-size: 0.76rem;
   }
 }
