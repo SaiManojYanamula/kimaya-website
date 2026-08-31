@@ -118,7 +118,8 @@ export default defineConfig({
         cgOShotTreatment: resolve(__dirname, 'Cosmetic-Gynecology-CG/o-shot-g-shot-treatment/index.html'),
         cgGShotTreatment: resolve(__dirname, 'Cosmetic-Gynecology-CG/g-shot-treatment/index.html'),
         cgLowLibido: resolve(__dirname, 'Cosmetic-Gynecology-CG/low-libido/index.html'),
-        cgVaginismus: resolve(__dirname, 'Cosmetic-Gynecology-CG/vaginismus/index.html')
+        cgVaginismus: resolve(__dirname, 'Cosmetic-Gynecology-CG/vaginismus/index.html'),
+        termsAndConditions: resolve(__dirname, 'terms-and-conditions/index.html')
       }
     }
   }
