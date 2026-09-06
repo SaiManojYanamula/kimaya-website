@@ -46,9 +46,10 @@ function htmlSectionLoaderPlugin() {
         relativePath = '.';
       }
 
-      // Read header.html, footer.html and welcome.html
+      // Read header.html, footer.html, welcome.html and the GTM head snippet
       let headerContent = readFileSync(resolve(rootDir, 'header.html'), 'utf-8');
       let footerContent = readFileSync(resolve(rootDir, 'footer.html'), 'utf-8');
+      const gtmHeadContent = readFileSync(resolve(rootDir, 'gtm-head.html'), 'utf-8');
       
       let welcomeContent = '';
       const welcomePath = resolve(rootDir, 'home-page', 'welcome', 'welcome.html');
@@ -67,6 +68,9 @@ function htmlSectionLoaderPlugin() {
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
       newHtml = newHtml.replace(/<!--\s*WELCOME_PLACEHOLDER\s*-->/g, welcomeContent);
 
+      // Inject Google Tag Manager as high in <head> as possible, on every page
+      newHtml = newHtml.replace(/<head>/i, '<head>\n' + gtmHeadContent);
+
       return newHtml;
     },
     closeBundle() {
@@ -78,6 +82,11 @@ function htmlSectionLoaderPlugin() {
       copyDir(resolve(rootDir, 'images'), resolve(distDir, 'images'));
       copyDir(resolve(rootDir, 'assets'), resolve(distDir, 'assets'));
       copyDir(resolve(rootDir, 'doctor-content'), resolve(distDir, 'doctor-content'));
+
+      // Google Search Console site-verification file must be served
+      // unprocessed from the site root.
+      const verificationFile = 'google2ac9f1ce78592fad.html';
+      copyFileSync(resolve(rootDir, verificationFile), resolve(distDir, verificationFile));
     }
   };
 }
