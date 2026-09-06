@@ -83,10 +83,16 @@ function htmlSectionLoaderPlugin() {
       copyDir(resolve(rootDir, 'assets'), resolve(distDir, 'assets'));
       copyDir(resolve(rootDir, 'doctor-content'), resolve(distDir, 'doctor-content'));
 
-      // Google Search Console site-verification file must be served
-      // unprocessed from the site root.
-      const verificationFile = 'google2ac9f1ce78592fad.html';
-      copyFileSync(resolve(rootDir, verificationFile), resolve(distDir, verificationFile));
+      // Root-level static files (Search Console verification, robots.txt,
+      // sitemap.xml) must be served unprocessed from the site root — they
+      // aren't picked up by the build otherwise.
+      const rootStaticFiles = ['google2ac9f1ce78592fad.html', 'robots.txt', 'sitemap.xml'];
+      for (const file of rootStaticFiles) {
+        const src = resolve(rootDir, file);
+        if (existsSync(src)) {
+          copyFileSync(src, resolve(distDir, file));
+        }
+      }
     }
   };
 }
