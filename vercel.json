@@ -1,5 +1,4 @@
 {
-  "cleanUrls": true,
   "rewrites": [
     { "source": "/laparoscopy/:path*", "destination": "/Laparoscopy/:path*" },
     { "source": "/cosmetic-gynecology-cg/:path*", "destination": "/Cosmetic-Gynecology-CG/:path*" }
