@@ -1,6 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/laparoscopy/:path*", "destination": "/Laparoscopy/:path*" },
-    { "source": "/cosmetic-gynecology-cg/:path*", "destination": "/Cosmetic-Gynecology-CG/:path*" }
+  "redirects": [
+    { "source": "/Laparoscopy/:path*", "destination": "/laparoscopy/:path*", "permanent": true },
+    { "source": "/Cosmetic-Gynecology-CG/:path*", "destination": "/cosmetic-gynecology-cg/:path*", "permanent": true }
   ]
 }
