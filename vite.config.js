@@ -50,6 +50,7 @@ function htmlSectionLoaderPlugin() {
       let headerContent = readFileSync(resolve(rootDir, 'header.html'), 'utf-8');
       let footerContent = readFileSync(resolve(rootDir, 'footer.html'), 'utf-8');
       const gtmHeadContent = readFileSync(resolve(rootDir, 'gtm-head.html'), 'utf-8');
+      const metaPixelHeadContent = readFileSync(resolve(rootDir, 'meta-pixel-head.html'), 'utf-8');
       
       let welcomeContent = '';
       const welcomePath = resolve(rootDir, 'home-page', 'welcome', 'welcome.html');
@@ -68,8 +69,13 @@ function htmlSectionLoaderPlugin() {
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
       newHtml = newHtml.replace(/<!--\s*WELCOME_PLACEHOLDER\s*-->/g, welcomeContent);
 
-      // Inject Google Tag Manager as high in <head> as possible, on every page
-      newHtml = newHtml.replace(/<head>/i, '<head>\n' + gtmHeadContent);
+      // Inject the analytics/pixel snippets as high in <head> as possible,
+      // on every page. Meta's own install puts its <noscript><img> in <head>
+      // too, but an <img> there is non-conforming and makes the browser
+      // implicitly open <body> early - which would push this page's own
+      // title/meta/stylesheets out of <head>. So the pixel's <noscript>
+      // fallback lives in header.html instead, right after <body>.
+      newHtml = newHtml.replace(/<head>/i, '<head>\n' + gtmHeadContent + metaPixelHeadContent);
 
       return newHtml;
     },
