@@ -181,6 +181,133 @@
       border-top: 1px solid rgba(162, 41, 83, 0.05);
     }
   </style>
+  <!-- Structured data (schema.org JSON-LD)
+       TODO before deploy: replace the REPLACE_* address placeholders
+       below with the real values from the Google Business Profile.
+       Note: the two doctor image URLs point at build-hashed asset
+       names (/assets/2-fc210f5d.png), which change whenever the image
+       changes - /doctor-content/2.png and /3.png are the stable URLs. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://kimayahospitals.com/doctors/#webpage",
+      "url": "https://kimayahospitals.com/doctors/",
+      "name": "Our Doctors | Kimaya Gynec & Fertility Center, Hyderabad",
+      "description": "Meet Dr. Samhitha Alukur (fertility & cosmetic gynecology) and Dr. Juhul Patel (advanced laparoscopic surgery) at Kimaya Gynec & Fertility Center, Hyderabad.",
+      "isPartOf": { "@id": "https://kimayahospitals.com/#website" },
+      "about": { "@id": "https://kimayahospitals.com/#organization" },
+      "inLanguage": "en-IN",
+      "breadcrumb": { "@id": "https://kimayahospitals.com/doctors/#breadcrumb" },
+      "mainEntity": { "@id": "https://kimayahospitals.com/doctors/#doctor-list" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://kimayahospitals.com/doctors/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://kimayahospitals.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Doctors", "item": "https://kimayahospitals.com/doctors/" }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://kimayahospitals.com/doctors/#doctor-list",
+      "name": "Doctors at Kimaya Gynec & Fertility Center",
+      "numberOfItems": 2,
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "item": { "@id": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur" } },
+        { "@type": "ListItem", "position": 2, "item": { "@id": "https://kimayahospitals.com/doctors/#dr-juhul-patel" } }
+      ]
+    },
+    {
+      "@type": ["MedicalClinic", "Hospital"],
+      "@id": "https://kimayahospitals.com/#organization",
+      "name": "Kimaya Gynec & Fertility Center",
+      "url": "https://kimayahospitals.com/",
+      "logo": "https://kimayahospitals.com/images/logoasa.png",
+      "telephone": "+91-9550001640",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "REPLACE_WITH_GMB_STREET_ADDRESS",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "REPLACE_PINCODE",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://share.google/zYBfkDlso89JgT128",
+      "sameAs": ["https://share.google/zYBfkDlso89JgT128"],
+      "employee": [
+        { "@id": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur" },
+        { "@id": "https://kimayahospitals.com/doctors/#dr-juhul-patel" }
+      ]
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur",
+      "name": "Dr. Samhitha Alukur",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Gynecologist & Fertility Specialist",
+      "url": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://kimayahospitals.com/assets/2-fc210f5d.png",
+        "caption": "Dr. Samhitha Alukur"
+      },
+      "description": "Gynecologist and fertility specialist with over a decade of experience in women's healthcare. Has helped create more than 1,000 parenthood journeys through personalized fertility care and has performed and guided over 10,000 cosmetic gynecology procedures.",
+      "medicalSpecialty": ["Gynecologic", "Obstetric"],
+      "knowsAbout": ["Fertility treatment", "IVF", "IUI", "ICSI", "Fertility preservation", "Cosmetic gynecology", "Women's wellness"],
+      "telephone": "+91-9550001640",
+      "email": "kimayagynecfertility@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "REPLACE_WITH_GMB_STREET_ADDRESS",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "REPLACE_PINCODE",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://share.google/i38UeAP4CcmUMQlyc",
+      "worksFor": { "@id": "https://kimayahospitals.com/#organization" },
+      "affiliation": { "@id": "https://kimayahospitals.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Hyderabad" },
+      "sameAs": ["https://share.google/i38UeAP4CcmUMQlyc"]
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://kimayahospitals.com/doctors/#dr-juhul-patel",
+      "name": "Dr. Juhul Patel",
+      "honorificPrefix": "Dr.",
+      "jobTitle": "Advanced Laparoscopic Pelvic Surgeon",
+      "url": "https://kimayahospitals.com/doctors/#dr-juhul-patel",
+      "image": {
+        "@type": "ImageObject",
+        "url": "https://kimayahospitals.com/assets/3-4507d5e4.png",
+        "caption": "Dr. Juhul Patel"
+      },
+      "description": "Advanced laparoscopic pelvic surgeon and surgical educator who has performed more than 20,000 gynecological surgeries. Through Patel's Minimal Access Gynecology (PMAG) he has trained over 1,000 gynecologists and has presented at more than 60 national and international live surgical conferences.",
+      "medicalSpecialty": ["Gynecologic", "Surgical"],
+      "knowsAbout": ["Laparoscopic gynecologic surgery", "Hysterectomy", "Myomectomy", "Endometriosis surgery", "Urogynecology", "Fertility-enhancing surgery", "Minimally invasive gynecology"],
+      "telephone": "+91-9550001640",
+      "email": "kimayagynecfertility@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "REPLACE_WITH_GMB_STREET_ADDRESS",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "REPLACE_PINCODE",
+        "addressCountry": "IN"
+      },
+      "hasMap": "https://share.google/jazNYKF4nhmWXo3Uo",
+      "worksFor": { "@id": "https://kimayahospitals.com/#organization" },
+      "affiliation": { "@id": "https://kimayahospitals.com/#organization" },
+      "areaServed": { "@type": "City", "name": "Hyderabad" },
+      "sameAs": ["https://share.google/jazNYKF4nhmWXo3Uo"]
+    }
+  ]
+}
+  </script>
 </head>
 <body>
 

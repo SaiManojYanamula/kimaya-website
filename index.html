@@ -21,6 +21,199 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="./src/styles/main.css">
+  <!-- Structured data (schema.org JSON-LD)
+       TODO before deploy: replace the REPLACE_* placeholders below
+       (street address, pincode, lat/lng, opening hours, priceRange)
+       with the real values from the Google Business Profile. Shipping
+       them as-is feeds Google literal junk for a medical business. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["MedicalClinic", "Hospital"],
+      "@id": "https://kimayahospitals.com/#organization",
+      "name": "Kimaya Gynec & Fertility Center",
+      "alternateName": ["Kimaya Hospitals", "Kimaya Surgicals Centre"],
+      "url": "https://kimayahospitals.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "@id": "https://kimayahospitals.com/#logo",
+        "url": "https://kimayahospitals.com/images/logoasa.png",
+        "contentUrl": "https://kimayahospitals.com/images/logoasa.png"
+      },
+      "image": [
+        "https://kimayahospitals.com/assets/clinic-welcome.png",
+        "https://kimayahospitals.com/images/logoasa.png"
+      ],
+      "description": "Kimaya Gynec & Fertility Center in Hyderabad, led by Dr. Samhitha Alukur and Dr. Juhul Patel, offers fertility treatments (IUI, IVF, ICSI), advanced laparoscopic surgery, hysteroscopy and cosmetic gynecology.",
+      "telephone": "+91-9550001640",
+      "email": "kimayagynecfertility@gmail.com",
+      "priceRange": "REPLACE_OR_DELETE",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "REPLACE_WITH_GMB_STREET_ADDRESS",
+        "addressLocality": "Hyderabad",
+        "addressRegion": "Telangana",
+        "postalCode": "REPLACE_PINCODE",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "REPLACE_LAT",
+        "longitude": "REPLACE_LNG"
+      },
+      "hasMap": "https://share.google/zYBfkDlso89JgT128",
+      "areaServed": { "@type": "City", "name": "Hyderabad" },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "REPLACE_HH:MM",
+          "closes": "REPLACE_HH:MM"
+        }
+      ],
+      "medicalSpecialty": ["Gynecologic", "Obstetric"],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Services at Kimaya Gynec & Fertility Center",
+        "itemListElement": [
+          {
+            "@type": "OfferCatalog",
+            "name": "Fertility Treatments",
+            "url": "https://kimayahospitals.com/#treatments",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Infertility Assessment", "url": "https://kimayahospitals.com/fertility-help/infertility-assessment/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "In-Vitro Fertilisation (IVF Treatment)", "url": "https://kimayahospitals.com/fertility-help/ivf-treatment/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Intracytoplasmic Sperm Injection (ICSI Treatment)", "url": "https://kimayahospitals.com/fertility-help/icsi-treatment/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Genetic Testing (PGT)", "url": "https://kimayahospitals.com/fertility-help/genetic-testing-pgt/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Egg, Sperm & Embryo Freezing", "url": "https://kimayahospitals.com/fertility-help/freezing-embryo-egg-or-sperm/" } }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Advanced Laparoscopy",
+            "url": "https://kimayahospitals.com/#laparoscopy",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Hysterectomy", "url": "https://kimayahospitals.com/laparoscopy/hysterectomy/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Endometriosis", "url": "https://kimayahospitals.com/laparoscopy/endometriosis/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Ovarian Cysts", "url": "https://kimayahospitals.com/laparoscopy/ovarian-cysts/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Uterine Fibroid", "url": "https://kimayahospitals.com/laparoscopy/uterine-fibroid/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Urogynecology", "url": "https://kimayahospitals.com/laparoscopy/urogynecology/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Prolapse Uterus", "url": "https://kimayahospitals.com/laparoscopy/prolapse-uterus/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Urine Incontinence", "url": "https://kimayahospitals.com/laparoscopy/urine-incontinence/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Pelvic Reconstruction", "url": "https://kimayahospitals.com/laparoscopy/pelvic-reconstruction/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Mullerian Anomalies", "url": "https://kimayahospitals.com/laparoscopy/mullerian-anomalies/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Gynec Cancers", "url": "https://kimayahospitals.com/laparoscopy/gynec-cancers/" } }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Hysteroscopy",
+            "url": "https://kimayahospitals.com/#hysteroscopy",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Polyp Removal", "url": "https://kimayahospitals.com/hysteroscopy/polyp-removal/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Submucous Fibroid Removal", "url": "https://kimayahospitals.com/hysteroscopy/submucous-fibroid-removal/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Septum Removal", "url": "https://kimayahospitals.com/hysteroscopy/septum-removal/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Asherman's Syndrome", "url": "https://kimayahospitals.com/hysteroscopy/ashermans-syndrome/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "TCRE", "url": "https://kimayahospitals.com/hysteroscopy/tcre/" } }
+            ]
+          },
+          {
+            "@type": "OfferCatalog",
+            "name": "Cosmetic Gynecology",
+            "url": "https://kimayahospitals.com/#cosmetic-gynecology",
+            "itemListElement": [
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Laser Vaginal Rejuvenation", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/laser-vaginal-rejuvenation/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Electromagnetic Kegel Chair", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/electromagnetic-kegel-chair/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "PRP Treatment / Labial Augmentation", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/prp-labial-augmentation/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Labioplasty", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/labioplasty/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Hymenoplasty", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/hymenoplasty/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Clitoral Hood Reduction", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/clitoral-hood-reduction/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "O-Shot Treatment", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/o-shot-g-shot-treatment/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "G-Shot Treatment", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/g-shot-treatment/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Low Libido Treatment", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/low-libido/" } },
+              { "@type": "Offer", "itemOffered": { "@type": "MedicalProcedure", "name": "Vaginismus", "url": "https://kimayahospitals.com/cosmetic-gynecology-cg/vaginismus/" } }
+            ]
+          }
+        ]
+      },
+      "founder": [
+        { "@id": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur" },
+        { "@id": "https://kimayahospitals.com/doctors/#dr-juhul-patel" }
+      ],
+      "employee": [
+        { "@id": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur" },
+        { "@id": "https://kimayahospitals.com/doctors/#dr-juhul-patel" }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+91-9550001640",
+          "contactType": "appointments",
+          "areaServed": "IN",
+          "availableLanguage": ["English", "Telugu", "Hindi"]
+        }
+      ],
+      "potentialAction": {
+        "@type": "ReserveAction",
+        "name": "Book an Appointment",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://kimayahospitals.com/",
+          "actionPlatform": [
+            "http://schema.org/DesktopWebPlatform",
+            "http://schema.org/MobileWebPlatform"
+          ]
+        }
+      },
+      "sameAs": [
+        "https://share.google/zYBfkDlso89JgT128",
+        "https://www.facebook.com/share/1btwFQdHJ1/",
+        "https://www.instagram.com/kimayagynecfertility"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://kimayahospitals.com/#website",
+      "url": "https://kimayahospitals.com/",
+      "name": "Kimaya Gynec & Fertility Center",
+      "inLanguage": "en-IN",
+      "publisher": { "@id": "https://kimayahospitals.com/#organization" }
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://kimayahospitals.com/#webpage",
+      "url": "https://kimayahospitals.com/",
+      "name": "Kimaya Gynec & Fertility Center Hyderabad | Dr. Samhitha Alukur, Hyderabad",
+      "description": "Kimaya Gynec & Fertility Center in Hyderabad, led by Dr. Samhitha Alukur & Dr. Juhul Patel, offers fertility care, laparoscopy & cosmetic gynecology.",
+      "isPartOf": { "@id": "https://kimayahospitals.com/#website" },
+      "about": { "@id": "https://kimayahospitals.com/#organization" },
+      "primaryImageOfPage": { "@id": "https://kimayahospitals.com/#logo" },
+      "inLanguage": "en-IN",
+      "mainEntity": { "@id": "https://kimayahospitals.com/#organization" }
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://kimayahospitals.com/doctors/#dr-samhitha-alukur",
+      "name": "Dr. Samhitha Alukur",
+      "url": "https://kimayahospitals.com/doctors/",
+      "worksFor": { "@id": "https://kimayahospitals.com/#organization" },
+      "hasMap": "https://share.google/i38UeAP4CcmUMQlyc",
+      "sameAs": ["https://share.google/i38UeAP4CcmUMQlyc"]
+    },
+    {
+      "@type": "Physician",
+      "@id": "https://kimayahospitals.com/doctors/#dr-juhul-patel",
+      "name": "Dr. Juhul Patel",
+      "url": "https://kimayahospitals.com/doctors/",
+      "worksFor": { "@id": "https://kimayahospitals.com/#organization" },
+      "hasMap": "https://share.google/jazNYKF4nhmWXo3Uo",
+      "sameAs": ["https://share.google/jazNYKF4nhmWXo3Uo"]
+    }
+  ]
+}
+  </script>
 </head>
 
 <body>
