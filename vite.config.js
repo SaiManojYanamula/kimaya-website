@@ -1,9 +1,38 @@
 import { defineConfig } from 'vite';
 import { resolve, dirname, relative } from 'path';
-import { readFileSync, copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs';
+import { readFileSync, writeFileSync, copyFileSync, mkdirSync, existsSync, readdirSync, statSync } from 'fs';
 
-function copyDir(src, dest) {
+// ── Search-engine indexing (see MIGRATION.md) ─────────────────────────
+// Indexing is OFF for every build — local, preview AND production
+// (including temporary *.vercel.app production deployments) — unless the
+// build environment sets KIMAYA_ALLOW_INDEXING=true exactly. Without it,
+// every page gets <meta name="robots" content="noindex, nofollow"> and
+// robots.txt disallows crawling. Set it ONLY on the Production environment
+// at the approved kimayahospitals.com cutover.
+const allowIndexing = process.env.KIMAYA_ALLOW_INDEXING === 'true';
+
+// Paths under assets/ that must not be published (see MIGRATION.md):
+// the previous vendor's scraped Drupal CSS/JS bundles (Nova IVF theme,
+// hard-coded novaivffertility.com / CloudFront URLs), Drupal leftovers and
+// an unprocessed HTML partial (raw ROOT_PATH placeholders) — plus every
+// path listed in deploy-excluded-assets.txt (unreferenced files carried
+// over from the Nova IVF site). Files stay in the repository; they are
+// only left out of dist/.
+const EXCLUDED_ASSET_PATHS = [
+  'css',
+  'js',
+  'sites',
+  'home-page/section-image-buttons.html',
+  'home-page/section-image-buttons.css',
+  ...readFileSync(resolve(__dirname, 'deploy-excluded-assets.txt'), 'utf-8')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+];
+
+function copyDir(src, dest, exclude = []) {
   if (!existsSync(src)) return;
+  if (exclude.includes(src)) return;
   const stats = statSync(src);
   if (stats.isDirectory()) {
     if (!existsSync(dest)) {
@@ -11,7 +40,7 @@ function copyDir(src, dest) {
     }
     const files = readdirSync(src);
     for (const file of files) {
-      copyDir(resolve(src, file), resolve(dest, file));
+      copyDir(resolve(src, file), resolve(dest, file), exclude);
     }
   } else {
     const destDir = dirname(dest);
@@ -46,12 +75,10 @@ function htmlSectionLoaderPlugin() {
         relativePath = '.';
       }
 
-      // Read header.html, footer.html, welcome.html and the GTM head snippet
+      // Read header.html, footer.html and welcome.html
       let headerContent = readFileSync(resolve(rootDir, 'header.html'), 'utf-8');
       let footerContent = readFileSync(resolve(rootDir, 'footer.html'), 'utf-8');
-      const gtmHeadContent = readFileSync(resolve(rootDir, 'gtm-head.html'), 'utf-8');
-      const metaPixelHeadContent = readFileSync(resolve(rootDir, 'meta-pixel-head.html'), 'utf-8');
-      
+
       let welcomeContent = '';
       const welcomePath = resolve(rootDir, 'home-page', 'welcome', 'welcome.html');
       if (existsSync(welcomePath)) {
@@ -69,13 +96,14 @@ function htmlSectionLoaderPlugin() {
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
       newHtml = newHtml.replace(/<!--\s*WELCOME_PLACEHOLDER\s*-->/g, welcomeContent);
 
-      // Inject the analytics/pixel snippets as high in <head> as possible,
-      // on every page. Meta's own install puts its <noscript><img> in <head>
-      // too, but an <img> there is non-conforming and makes the browser
-      // implicitly open <body> early - which would push this page's own
-      // title/meta/stylesheets out of <head>. So the pixel's <noscript>
-      // fallback lives in header.html instead, right after <body>.
-      newHtml = newHtml.replace(/<head>/i, '<head>\n' + gtmHeadContent + metaPixelHeadContent);
+      if (!allowIndexing) {
+        const noindex = '<meta name="robots" content="noindex, nofollow">';
+        if (/<meta\s+name="robots"[^>]*>/i.test(newHtml)) {
+          newHtml = newHtml.replace(/<meta\s+name="robots"[^>]*>/gi, noindex);
+        } else {
+          newHtml = newHtml.replace(/<head>/i, '<head>\n  ' + noindex);
+        }
+      }
 
       return newHtml;
     },
@@ -86,7 +114,11 @@ function htmlSectionLoaderPlugin() {
       // Copy images and assets directories to build output (dist) so that
       // dynamically injected/referenced paths work correctly.
       copyDir(resolve(rootDir, 'images'), resolve(distDir, 'images'));
-      copyDir(resolve(rootDir, 'assets'), resolve(distDir, 'assets'));
+      copyDir(
+        resolve(rootDir, 'assets'),
+        resolve(distDir, 'assets'),
+        EXCLUDED_ASSET_PATHS.map((p) => resolve(rootDir, 'assets', p))
+      );
       copyDir(resolve(rootDir, 'doctor-content'), resolve(distDir, 'doctor-content'));
 
       // Root-level static files (Search Console verification, robots.txt,
@@ -99,12 +131,39 @@ function htmlSectionLoaderPlugin() {
           copyFileSync(src, resolve(distDir, file));
         }
       }
+
+      if (!allowIndexing) {
+        writeFileSync(
+          resolve(distDir, 'robots.txt'),
+          '# Indexing disabled for this build (KIMAYA_ALLOW_INDEXING is not "true"; see MIGRATION.md)\nUser-agent: *\nDisallow: /\n'
+        );
+      }
+    }
+  };
+}
+
+// Keep og:image / twitter:image values exactly as authored. Vite 5+
+// rewrites these meta tags into hashed /assets/ URLs, which would silently
+// change the social-share metadata production serves today. Vite skips
+// (and then strips) any element carrying `vite-ignore`; this must run in
+// an `order: 'pre'` hook, i.e. before Vite's own HTML asset processing.
+function preserveSocialImageMetaPlugin() {
+  return {
+    name: 'preserve-social-image-meta',
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace(
+          /<meta(?=[^>]*\b(?:property|name)="(?:og:image(?::url|:secure_url)?|twitter:image)")(?![^>]*\bvite-ignore\b)/gi,
+          '<meta vite-ignore'
+        );
+      }
     }
   };
 }
 
 export default defineConfig({
-  plugins: [htmlSectionLoaderPlugin()],
+  plugins: [preserveSocialImageMetaPlugin(), htmlSectionLoaderPlugin()],
   build: {
     rollupOptions: {
       input: {

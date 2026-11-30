@@ -7,10 +7,11 @@ node_modules/
 dist/
 dist-ssr/
 
-# Local env files
-.env.local
-.env.*.local
+# Env files (use Vercel project environment variables instead)
+.env
+.env.*
 *.local
+.vercel/
 
 # Logs
 *.log

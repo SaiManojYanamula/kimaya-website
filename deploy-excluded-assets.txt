@@ -1,0 +1,132 @@
+# Files under assets/ that are left OUT of the deployment output (dist/).
+# They stay in the Git repository; vite.config.js skips them when copying assets/.
+#
+# All entries are files carried over from the previous vendor's scrape of the
+# Nova IVF Fertility website (Drupal dated upload folders). None is referenced
+# by any page, shared partial, script or stylesheet that is deployed — verified
+# by an asset-usage inventory and visual review during the migration (see
+# MIGRATION.md). They include photographs of doctors from other hospitals,
+# Nova IVF-branded blog banners and logos, Nova advertising and icons.
+# The last three entries below are referenced only inside a commented-out
+# homepage section and are never rendered.
+#
+# Do NOT add files that a page uses. Kimaya's own unused artwork
+# (assets/banners/, assets/*.png) is intentionally kept.
+2021-08/Aviva-Pinto-Rodrigues.png
+2022-05/Group%201.png
+2022-06/Laye-8_0.png
+2022-06/Layer-2_0.png
+2022-06/Layer-2_1.png
+2022-06/Layer-4_0.png
+2022-06/Layer-6_0.png
+2022-06/concive_2.webp
+2022-06/donor_0.webp
+2022-06/gamets_0.webp
+2022-06/ivf01_0_1.webp
+2022-06/treatment_0.webp
+2022-07/book.png
+2022-11/Cal%20(1).webp
+2022-11/Group%2031776.svg
+2022-11/cl%20(1).webp
+2022-12/Group%20245.webp
+2023-01/Ankur-Thadani.webp
+2023-01/Vishal-Bali.webp
+2023-02/award.webp
+2023-05/female-body-weight-and-infertility.webp
+2023-05/how-alcohol-related-to-male-fertility.webp
+2023-08/pl.png
+2024-01/Dr.%20Sonia%20Malik%20%281%29_0.webp
+2024-01/Mahesh-Dr.png
+2024-01/Mr-Shobhit%20%281%29.webp
+2024-01/Rohit-Dr%20%281%29.webp
+2024-01/Selvam%20K%20%281%29.webp
+2024-04/Aarti-Swapnil-Circle.webp
+2024-04/Dr.Abhinay-Singh-Sengar.webp
+2024-04/Dr.Aindri-Sanyal_0.webp
+2024-04/Dr.Ajantha-Boopathi.webp
+2024-04/Dr.Ambika-Devi-K.webp
+2024-04/Dr.Anil-Jasani.webp
+2024-04/Dr.Anindita_singh_0.webp
+2024-04/Dr.Apurva-Satish-Amarnath.webp
+2024-06/Dr%20Akanksha%20Aurangabad.webp
+2024-07/14.%20IUI%20Babies%20vs%20Normal%20Babies%20Know%20The%20Difference.webp
+2024-07/Dr.Jayesh-Amin-1.jpg
+2024-07/Dr.Mona-Shroff.jpg
+2024-08/Counselling.webp
+2024-08/Donor%20Program.webp
+2024-08/ENDOSCOPY.webp
+2024-08/Embryology.webp
+2024-08/FERTILITY%20ENHANCING%20SURGERY%20-%2001.webp
+2024-08/FERTILITY%20ENHANCING%20SURGERY%20-%2002.webp
+2024-08/Female%20Infertility%20Assessment.webp
+2024-08/Freezing.webp
+2024-08/Genetic%20Testing.webp
+2024-08/ICSI%2001.webp
+2024-08/IUI%20%281%29.webp
+2024-08/IVF.webp
+2024-08/Male%20Infertility%20Assessment%20-%2001.webp
+2024-10/Fertility-blog.webp
+2024-10/IUI-Pregnancymob.webp
+2024-10/IVF-Injectionsmob_0.webp
+2024-10/Is-IVF-Painful-thumbnail.webp
+2024-10/infertility-thumbnail.webp
+2024-10/ivf-meditationmob.webp
+2024-11/Dr-Amrita-Singh.jpg
+2024-11/Home-Pregnancy-Testmob.webp
+2024-11/Keys-to-a-Successful-IUI-Essential-Tipsmob_0.webp
+2024-12/Dr.-Adaboina-Anithadesk.webp
+2024-12/centers.webp
+2024-12/cities.webp
+2024-12/doctor-popup.webp
+2024-12/ivfs.webp
+2025-01/Dr.-Divya-Reddy.png
+2025-04/Intrauterine_0.webp
+2025-04/aaakriti-batra.webp
+2025-06/Blog%20Banners-17.webp
+2025-06/Blog%20Banners-18.webp
+2025-06/Blog%20Banners-19.webp
+2025-08/akansha.webp
+2025-09/Fertility-services-mob.webp
+2025-09/facebook.png
+2025-09/image%20%2880%29.png
+2025-09/image%20%2880%29_0.png
+2025-09/linkedin.png
+2025-09/socia.png
+2025-09/twitter.png
+2025-09/youtub.png
+2025-10/Dr-Avanthi.png
+2025-12/image%20%28114%29.png
+2025-12/image%20%287%29.jpg
+2026-01/arpita-deb-square.webp
+2026-01/image%20%28143%29.webp
+2026-03/b_m.webp
+2026-03/b_w.webp
+2026-04/image%20%2835%29.png
+2026-04/image%20%2846%29.webp
+2026-04/lalit.webp
+2026-04/nova-new-logo.webp
+2026-05/Antral%20Follicle%20Count_1.jpg
+2026-05/Benefits%20of%20the%20HSG%20Test%20%281%29.webp
+2026-05/Fertility%20Foods%20for%20Women%20%281%29.webp
+2026-05/HSG%20Test%20Procedure_0.jpg
+2026-05/Insulin%20Resistance%20and%20PCOS%281%29.webp
+2026-05/Luteal%20Phase%20Defect%20%281%29.webp
+2026-05/Secondary%20Infertility%20-%20Nova%20IVF.jpg
+2026-05/Understand%20Side%20Effexts%20of%20IVF%20treatment%20-Nova%20IVF_0.jpg
+2026-06/AMH.webp
+2026-06/Anovulation.webp
+2026-06/Chocolate%20%281%29.webp
+2026-06/Endometrial.webp
+2026-06/How%20%281%29.webp
+2026-06/How%20Letrozole%20Is%20Used%20for%20Fertility_0.webp
+2026-06/Hysterosalpingography%20%281%29.webp
+2026-06/Implantation%20symptoms%20and%20early%20signs%20of%20pregnancy.webp
+2026-06/Infertility.webp
+2026-06/Low%20Libido%20%28Low%20Sex%20Drive%29%20%281%29.webp
+2026-06/Testicular%20Atrophy.webp
+2026-06/Understanding%20%281%29.webp
+
+# Referenced only inside an HTML comment (index.html "Fertility Knowledge Hub"):
+2024-07/Best%20Sleeping%20Positions%20After%20IUI%20Essential%20Tips%20for%20Success_0.webp
+2024-07/IUI%20Success%20Rate%20Understand%20Factors%20of%20IUI%20Chances%20of%20Success.webp
+2024-11/20.%20how%20does%20drinking%20alcohol%20affect%20fertility.webp
