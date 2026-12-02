@@ -4,6 +4,9 @@
   "installCommand": "npm ci",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/appointment.js": { "maxDuration": 30 }
+  },
   "redirects": [
     { "source": "/Laparoscopy/:path*", "destination": "/laparoscopy/:path*", "permanent": true },
     { "source": "/Cosmetic-Gynecology-CG/:path*", "destination": "/cosmetic-gynecology-cg/:path*", "permanent": true }

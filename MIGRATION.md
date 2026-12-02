@@ -43,20 +43,27 @@ Section index URLs such as `/laparoscopy/` return 404, as they do on production 
 | Headers | `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `X-Frame-Options: SAMEORIGIN` | `vercel.json` |
 | Rewrites | **None.** There is deliberately no catch-all SPA rewrite, so unknown URLs return a real 404. | |
 
-**Environment variables:** the build reads exactly one.
+**Environment variables.** Names are listed in `.env.example`; values are never committed.
 
-| Variable | Default | Effect |
-|---|---|---|
-| `KIMAYA_ALLOW_INDEXING` | unset → **no indexing** | Only the exact value `true` allows search engines to index the site. Any other value, or leaving it unset, adds `<meta name="robots" content="noindex, nofollow">` to all 32 pages and serves a robots.txt with `Disallow: /`. This applies to every build, including Vercel production deployments on `*.vercel.app`. |
+| Variable | Read by | Default | Effect |
+|---|---|---|---|
+| `KIMAYA_ALLOW_INDEXING` | build | unset → **no indexing** | Only the exact value `true` allows search engines to index the site. Any other value, or leaving it unset, adds `<meta name="robots" content="noindex, nofollow">` to all 32 pages and serves a robots.txt with `Disallow: /`. This applies to every build, including Vercel production deployments on `*.vercel.app`. |
+| `APPS_SCRIPT_URL` | `/api/appointment` (server only) | unset → form sends nothing | The hospital's Apps Script web app `/exec` URL ([§11](#11-appointment-backend)) |
+| `APPS_SCRIPT_API_SECRET` | `/api/appointment` (server only) | unset → form sends nothing | Shared HMAC secret, 32+ characters. Mark it **Sensitive**. |
+| `APPOINTMENT_API_MODE` | `/api/appointment` (server only) | unset → form sends nothing | Must be `PRODUCTION`. Refused unless `VERCEL_ENV=production`. |
+
+Set the three appointment variables on the **Production** environment only. None of them is a `VITE_` variable, so none can reach the browser bundle.
 
 No environment variable can re-enable the old vendor integrations. That code has been removed; see [§5](#5-removed-legacy-integrations).
+
+**Serverless function:** `api/appointment.js` (Node.js 22, `maxDuration` 30 s, in `vercel.json`). `package.json` declares `"type": "module"` so the function and the build share ES modules; the static build output is byte-identical with or without it.
 
 ## 3. Preview security requirements (mandatory)
 
 1. **Turn on Vercel Deployment Protection (Vercel Authentication) for the project before the first deployment.** Leave it on for every preview, and for production deployments until cutover. Search engines and the public must not be able to reach preview URLs. This is mandatory, because some content still needs third-party authorization (§7).
 2. **Do not set `KIMAYA_ALLOW_INDEXING` in the Preview or Development environments, or anywhere before cutover.**
 3. **Set `KIMAYA_ALLOW_INDEXING=true` only on the Production environment, and only during the approved cutover of the `kimayahospitals.com` domain.** Then redeploy and confirm that `https://kimayahospitals.com/robots.txt` lists the sitemap and pages show `index, follow`. If you forget, the live site will tell search engines not to index it.
-4. Never test the appointment pop-up with real patient details. It submits nothing (§5), but use dummy data only.
+4. Never test the appointment pop-up with real patient details. Preview deployments never write to the sheet (§11), but use dummy data only. The single go-live check on Production uses a staff member's own details (`apps-script/README.md`, step 7).
 5. Do not add the domain or change DNS until every production blocker in §12 is resolved.
 
 ## 4. Security audit results (30 Nov 2026)
@@ -84,7 +91,7 @@ The previous vendor's integrations will not be reused. Their code and identifier
 | Meta Pixel | `1508925870993842` | `meta-pixel-head.html` (deleted), the `<noscript>` image in `header.html`, and the injection code |
 | Google Apps Script appointment endpoint | `script.google.com/macros/s/AKfycbw…/exec` | The submission code in `src/scripts/components/appointment-modal.js` |
 
-**What the appointment pop-up does now:** it looks and behaves exactly as before. It opens from every "Book Appointment" button, lists both doctors, prevents past dates, checks that all fields are filled and the phone number is valid, and closes on Escape or overlay click. When submitted with valid input, it **sends nothing** and tells the visitor plainly: *"Online appointment requests are temporarily unavailable, and your request has NOT been sent. Please call us on 9550001640…"*
+**What the appointment pop-up does now:** it looks and opens exactly as before. It now submits to the hospital-owned backend described in [§11](#11-appointment-backend). Until that backend is configured on Production, every submission sends nothing and tells the visitor plainly: *"Online appointment requests are temporarily unavailable, and your request has NOT been sent. Please call us on 9550001640…"*
 
 **Why the old form had to go:** the old code showed "Appointment requested successfully!" two seconds after submitting, whether or not anything arrived. Tests confirmed the success message appeared even when the request was blocked.
 
@@ -164,13 +171,55 @@ Corrections needed, each with hospital approval:
 3. Replace the Nova `og:image` on 12 pages, make every `og:image` an absolute `https://` URL, and add `og:url` to every page. Add `og:title` and `og:image` to the 10 fertility and hysteroscopy pages.
 4. The homepage has no `<h1>`. The Cosmetic Gynecology pages render theirs with JavaScript.
 
-## 11. Hospital-owned integrations pending
+## 11. Appointment backend
 
-Not created yet, by design. Configure them after all four sites are on protected previews:
+**Implemented; not yet configured.** Setup steps are in [`apps-script/README.md`](apps-script/README.md).
 
-- An appointment and lead endpoint, hospital-owned, that **reports success only once the request has actually been received.**
-- Analytics, tag manager, and ads or Meta conversion tracking on hospital accounts, with consent handling as required.
-- Then update `appointment-modal.js`. This is the only place that needs a submission handler.
+```
+#apptForm (all 32 pages) ──JSON POST──► /api/appointment (Vercel) ──HMAC-signed──► Apps Script ──► "Kimaya Hospital - Appointment Enquiries" › Enquiries
+```
+
+| Part | File |
+|---|---|
+| Popup form (unchanged HTML; submit logic only) | `src/scripts/components/appointment-modal.js` |
+| Validation shared by browser and server | `src/scripts/shared/appointment-validation.js` |
+| Vercel function | `api/appointment.js` → `server/appointment-api.js` |
+| Google Apps Script | `apps-script/Code.gs` |
+| Tests (simulated Google services; never contact Google) | `tests/*.test.js`, run with `npm test` |
+
+**What the visitor sees:**
+- Success appears **only after** the row has been written and read back in the sheet. It says the **request** was received, with a `KIM-` reference, and that it is **not a confirmed appointment**.
+- On any failure the entered details stay in the form, and nothing claims success.
+
+**What is checked:**
+- Both doctors are on an allowlist.
+- Names may contain letters of any script.
+- Indian mobile and landline numbers and international numbers are normalised to E.164.
+- Dates must fall between today (IST) and 12 months ahead.
+- The source page must be one of the 32 pathnames; anything else is stored as `unknown`.
+- Patient data travels only in the POST body.
+
+**Protections:**
+- HMAC-signed requests and responses;
+- replay protection;
+- idempotency, so a double click or retry still gives one row;
+- duplicate marking for the same phone within 30 days;
+- rate limits, a honeypot and a minimum fill time;
+- LockService;
+- every cell written as text, which prevents formula injection;
+- exact spreadsheet and header checks;
+- timeouts;
+- logs with result codes only.
+
+**Production only:** nothing is written unless all four hold:
+- `APPOINTMENT_API_MODE=PRODUCTION` in Vercel;
+- `API_MODE=PRODUCTION` in Apps Script;
+- the deployment is a Vercel **Production** deployment;
+- the request comes from `kimayahospitals.com`, `www.kimayahospitals.com` or the project's production domain.
+
+There is no test tab.
+
+**Still pending:** analytics, tag manager, and ads or Meta conversion tracking on hospital accounts, with consent handling as required. These are handled separately by the marketing team.
 
 ## 12. Blockers
 
@@ -181,7 +230,7 @@ Ready for a protected preview **once Deployment Protection is on (§3)**. A prot
 1. Hospital approval of the homepage statistics and banner claims (§8).
 2. Remove or authorize the Nova IVF assets and claims still in use (§7).
 3. Real Privacy Policy and Terms pages (§9).
-4. A hospital-owned appointment integration (§11). Until then, online booking shows the "call us" message.
+4. Appointment backend (§11): create the hospital-owned sheet and Apps Script, set the Production variables, and get hospital approval of the privacy notice and data handling. **A privacy notice must be in place before online booking collects patient names and phone numbers.** Until then, online booking shows the "call us" message.
 5. Hospital-owned analytics and ads tracking, if conversion tracking must continue at cutover (§11).
 6. Fix the structured-data placeholders and the `/about-us/` sitemap entry (§10).
 7. Fix the broken links (§9).
@@ -199,3 +248,9 @@ Last run 30 Nov 2026 on Node 22.23.5 with Vite 7.3.8:
 - **SEO parity:** in a build with `KIMAYA_ALLOW_INDEXING=true`, all 178 SEO tags (title, description, canonical, robots, OG, JSON-LD) are identical to production, and so are `sitemap.xml`, `robots.txt` and the verification file. A default build differs only by `noindex, nofollow` on all 32 pages and `Disallow: /`.
 - **Functional tests:** 276 of 276 checks pass across 6 representative pages on desktop and mobile. They cover the appointment pop-up, validation, the truthful no-submit message, zero requests to tracking or form endpoints, the mobile menu and sub-menus, the sticky call button, and the phone and WhatsApp links.
 - **Build checks:** with `KIMAYA_ENABLE_LEGACY_INTEGRATIONS=true` set, a build still contains no legacy identifiers.
+
+**Appointment backend** (3 Dec 2026, Node 22.23.5):
+- **`npm test`:** 28 of 28 pass. They run the real `Code.gs` against simulated Google services.
+- **Browser end-to-end:** 33 of 33 pass against the local build with the real handler and simulated Apps Script, all 4 appointment buttons on all 32 pages.
+- **Visual regression:** new build vs `a443647`, 32 pages × desktop/tablet/mobile.
+- **Security:** `npm audit` 0 vulnerabilities; Gitleaks 0 findings (history, working tree, build output); no server code, secrets or Apps Script URL in the browser bundle.
