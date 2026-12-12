@@ -91,6 +91,10 @@ The previous vendor's integrations will not be reused. Their code and identifier
 | Meta Pixel | `1508925870993842` | `meta-pixel-head.html` (deleted), the `<noscript>` image in `header.html`, and the injection code |
 | Google Apps Script appointment endpoint | `script.google.com/macros/s/AKfycbw…/exec` | The submission code in `src/scripts/components/appointment-modal.js` |
 
+**Hospital Meta Pixel (added 12 Dec 2026):** at the marketing team's request, the hospital's own Meta Pixel `1212215524819862` (`PageView`) is on all 32 pages. It is **not** the old vendor pixel.
+- **Where:** the script (`meta-pixel-head.html`) goes just before `</head>`. The `<noscript>` image fallback (`meta-pixel-noscript.html`) goes right after `<body>`, because an `<img>` inside `<head>` is invalid HTML and would close `<head>` early.
+- **When:** only Vercel Production builds (`VERCEL_ENV=production`) include it, so preview and local visits never reach the marketing data. The switch is in `vite.config.js`.
+
 **What the appointment pop-up does now:** it looks and opens exactly as before. It now submits to the hospital-owned backend described in [§11](#11-appointment-backend). Until that backend is configured on Production, every submission sends nothing and tells the visitor plainly: *"Online appointment requests are temporarily unavailable, and your request has NOT been sent. Please call us on 9550001640…"*
 
 **Why the old form had to go:** the old code showed "Appointment requested successfully!" two seconds after submitting, whether or not anything arrived. Tests confirmed the success message appeared even when the request was blocked.

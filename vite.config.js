@@ -11,6 +11,15 @@ import { readFileSync, writeFileSync, copyFileSync, mkdirSync, existsSync, readd
 // at the approved kimayahospitals.com cutover.
 const allowIndexing = process.env.KIMAYA_ALLOW_INDEXING === 'true';
 
+// ── Meta Pixel (hospital marketing team, pixel 1212215524819862) ─────
+// Added to all 32 pages on Vercel Production builds only, so preview and
+// local test visits never reach the marketing data. The script goes just
+// before </head> (meta-pixel-head.html). Its <noscript><img> fallback
+// goes right after <body> (meta-pixel-noscript.html): an <img> inside
+// <head> is invalid HTML and makes browsers close <head> early, which
+// would push the page's own title/meta/stylesheets out of it.
+const metaPixelEnabled = process.env.VERCEL_ENV === 'production';
+
 // Paths under assets/ that must not be published (see MIGRATION.md):
 // the previous vendor's scraped Drupal CSS/JS bundles (Nova IVF theme,
 // hard-coded novaivffertility.com / CloudFront URLs), Drupal leftovers and
@@ -95,6 +104,13 @@ function htmlSectionLoaderPlugin() {
       newHtml = newHtml.replace(/<!--\s*HEADER_PLACEHOLDER\s*-->/g, headerContent);
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
       newHtml = newHtml.replace(/<!--\s*WELCOME_PLACEHOLDER\s*-->/g, welcomeContent);
+
+      if (metaPixelEnabled) {
+        const pixelHead = readFileSync(resolve(rootDir, 'meta-pixel-head.html'), 'utf-8');
+        const pixelNoscript = readFileSync(resolve(rootDir, 'meta-pixel-noscript.html'), 'utf-8');
+        newHtml = newHtml.replace(/<\/head>/i, pixelHead + '</head>');
+        newHtml = newHtml.replace(/<body([^>]*)>/i, (m) => m + '\n' + pixelNoscript);
+      }
 
       if (!allowIndexing) {
         const noindex = '<meta name="robots" content="noindex, nofollow">';
