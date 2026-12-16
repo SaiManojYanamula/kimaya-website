@@ -31,6 +31,7 @@
 @import url('./components/banner-carousel.css');
 @import url('./components/appointment-modal.css');
 @import url('./components/section-image-buttons.css');
+@import url('./components/faq.css');
 
 /* ── Page-specific ───────────────────────────────────────── */
 @import url('./pages/doctors.css');

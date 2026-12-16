@@ -11,6 +11,7 @@ import { initCounters } from './components/counters.js';
 import { initScrollReveal } from './components/scroll-reveal.js';
 import { initBannerCarousel } from './components/banner-carousel.js';
 import { initApptModal } from './components/appointment-modal.js';
+import { initFaqAccordion } from './components/faq-accordion.js';
 
 document.addEventListener('DOMContentLoaded', function () {
   initGlobalImageFallback();
@@ -22,4 +23,5 @@ document.addEventListener('DOMContentLoaded', function () {
   initMobileSubMenus();
   initBannerCarousel();
   initApptModal();
+  initFaqAccordion();
 });

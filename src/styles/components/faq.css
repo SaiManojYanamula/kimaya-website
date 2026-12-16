@@ -1,0 +1,178 @@
+/* ── FAQ ACCORDION (homepage) ───────────────────────────────── */
+/* Slightly darker than the site's --text-muted (#777) so the subtitle meets
+   WCAG AA contrast (4.5:1) on the grey section background. */
+.faq-section .section-subtitle {
+  color: #666;
+}
+
+.faq-list {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.faq-item.is-open {
+  border-color: rgba(162, 41, 83, .35);
+  box-shadow: 0 8px 30px rgba(162, 41, 83, .14);
+}
+
+.faq-question {
+  margin: 0;
+  font-size: inherit;
+}
+
+.faq-question button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px 24px;
+  background: none;
+  border: 0;
+  border-radius: 16px;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--dark);
+  transition: color var(--transition);
+}
+
+.faq-question button > span:not(.faq-toggle) {
+  flex: 1;
+}
+
+.faq-question button:hover,
+.faq-item.is-open .faq-question button {
+  color: var(--primary);
+}
+
+.faq-question button:focus-visible {
+  outline: 3px solid rgba(162, 41, 83, .45);
+  outline-offset: 2px;
+}
+
+.faq-q-icon {
+  flex: none;
+  font-size: 1.25rem;
+  color: var(--primary);
+}
+
+/* Plus / minus toggle (two bars; the vertical one collapses when open) */
+.faq-toggle {
+  position: relative;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--primary-lt);
+  transition: background var(--transition);
+}
+
+.faq-toggle::before,
+.faq-toggle::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  margin: -1px 0 0 -7px;
+  border-radius: 2px;
+  background: var(--primary);
+  transition: transform var(--transition), background var(--transition);
+}
+
+.faq-toggle::after {
+  transform: rotate(90deg);
+}
+
+.faq-item.is-open .faq-toggle {
+  background: var(--primary);
+}
+
+.faq-item.is-open .faq-toggle::before,
+.faq-item.is-open .faq-toggle::after {
+  background: var(--white);
+}
+
+.faq-item.is-open .faq-toggle::after {
+  transform: rotate(0deg);
+}
+
+/* Answer panel (height animated by faq-accordion.js) */
+.faq-answer {
+  overflow: hidden;
+  transition: height .3s ease;
+}
+
+.faq-answer-inner {
+  padding: 0 24px 22px 63px;
+  font-size: .97rem;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.faq-answer-inner p + p,
+.faq-answer-inner ul + p {
+  margin-top: 10px;
+}
+
+.faq-answer-inner ul {
+  margin: 8px 0 0 18px;
+  list-style: disc;
+}
+
+.faq-answer-inner li + li {
+  margin-top: 4px;
+}
+
+.faq-answer-inner a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+  .faq-list {
+    gap: 12px;
+  }
+
+  .faq-question button {
+    padding: 18px 16px;
+    gap: 12px;
+    font-size: .98rem;
+  }
+
+  .faq-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  .faq-answer-inner {
+    padding: 0 16px 18px 16px;
+    font-size: .94rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-answer,
+  .faq-toggle,
+  .faq-toggle::before,
+  .faq-toggle::after {
+    transition: none;
+  }
+}
