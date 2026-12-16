@@ -171,6 +171,15 @@
   transform: translateX(4px);
 }
 
+/* Contact consent note under every appointment submit button */
+.appt-consent {
+  margin: 10px 0 0;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #6b6b6b;
+  text-align: center;
+}
+
 @media (max-width: 576px) {
   .appt-modal-container {
     padding: 24px;

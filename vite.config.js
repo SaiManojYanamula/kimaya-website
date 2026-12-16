@@ -20,6 +20,14 @@ const allowIndexing = process.env.KIMAYA_ALLOW_INDEXING === 'true';
 // would push the page's own title/meta/stylesheets out of it.
 const metaPixelEnabled = process.env.VERCEL_ENV === 'production';
 
+// Default doctor pre-selected on each treatment category's appointment form.
+// Hysteroscopy is not listed yet: it keeps the first option (pending decision).
+const TREATMENT_DEFAULT_DOCTORS = {
+  fertility: 'Dr. Samhitha Alukur',
+  cosmetic: 'Dr. Samhitha Alukur',
+  laparoscopy: 'Dr. Juhul Patel'
+};
+
 // Paths under assets/ that must not be published (see MIGRATION.md):
 // the previous vendor's scraped Drupal CSS/JS bundles (Nova IVF theme,
 // hard-coded novaivffertility.com / CloudFront URLs), Drupal leftovers and
@@ -111,7 +119,18 @@ function htmlSectionLoaderPlugin() {
         const whyPath = resolve(rootDir, 'treatment-extras', `why-kimaya-${category}.html`);
         if (!existsSync(whyPath)) throw new Error(`Unknown TREATMENT_EXTRAS category "${category}" in ${ctx.filename}`);
         const why = readFileSync(whyPath, 'utf-8');
-        const appt = readFileSync(resolve(rootDir, 'treatment-extras', 'appointment-section.html'), 'utf-8');
+        let appt = readFileSync(resolve(rootDir, 'treatment-extras', 'appointment-section.html'), 'utf-8');
+        // Treatment-specific default doctor (patients can still pick either).
+        // Categories not listed keep the first option as before.
+        const defaultDoctor = TREATMENT_DEFAULT_DOCTORS[category];
+        if (defaultDoctor) {
+          const option = `<option value="${defaultDoctor}">`;
+          if (!appt.includes(option)) throw new Error(`Default doctor "${defaultDoctor}" is not an option in appointment-section.html`);
+          appt = appt.replace(option, `<option value="${defaultDoctor}" selected>`)
+            .replace('DEFAULT_DOCTOR_ATTR', `data-default-doctor="${defaultDoctor}"`);
+        } else {
+          appt = appt.replace(' DEFAULT_DOCTOR_ATTR', '');
+        }
         return (why + '\n' + appt).replace(/ROOT_PATH/g, relativePath);
       });
 

@@ -202,7 +202,11 @@ function bindAppointmentForm(form, opts) {
         if (r.ok && r.data && r.data.ok === true && typeof r.data.submission_id === 'string') {
           idem = null;
           form.reset();
-          if (fields.doctor_name) fields.doctor_name.value = DOCTORS[0];
+          if (fields.doctor_name) {
+            // Back to this form's own default (treatment pages), else the first doctor.
+            var preferred = form.getAttribute('data-default-doctor');
+            fields.doctor_name.value = DOCTORS.indexOf(preferred) !== -1 ? preferred : DOCTORS[0];
+          }
           setBusy(false);
           if (opts.onSuccess) opts.onSuccess();
           alert(
