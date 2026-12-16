@@ -105,6 +105,16 @@ function htmlSectionLoaderPlugin() {
       newHtml = newHtml.replace(/<!--\s*FOOTER_PLACEHOLDER\s*-->/g, footerContent);
       newHtml = newHtml.replace(/<!--\s*WELCOME_PLACEHOLDER\s*-->/g, welcomeContent);
 
+      // Treatment pages: "Why Choose Kimaya" for the page's category, then the
+      // shared "Book an Appointment" form (see treatment-extras/).
+      newHtml = newHtml.replace(/<!--\s*TREATMENT_EXTRAS:([a-z]+)\s*-->/g, (match, category) => {
+        const whyPath = resolve(rootDir, 'treatment-extras', `why-kimaya-${category}.html`);
+        if (!existsSync(whyPath)) throw new Error(`Unknown TREATMENT_EXTRAS category "${category}" in ${ctx.filename}`);
+        const why = readFileSync(whyPath, 'utf-8');
+        const appt = readFileSync(resolve(rootDir, 'treatment-extras', 'appointment-section.html'), 'utf-8');
+        return (why + '\n' + appt).replace(/ROOT_PATH/g, relativePath);
+      });
+
       if (metaPixelEnabled) {
         const pixelHead = readFileSync(resolve(rootDir, 'meta-pixel-head.html'), 'utf-8');
         const pixelNoscript = readFileSync(resolve(rootDir, 'meta-pixel-noscript.html'), 'utf-8');

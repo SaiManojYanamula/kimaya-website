@@ -1,0 +1,149 @@
+/* ── TREATMENT PAGE EXTRAS ─────────────────────────────────────────
+   "Why Choose Kimaya" and "Book an Appointment" sections on the 30
+   treatment pages (markup in treatment-extras/, injected at the
+   TREATMENT_EXTRAS placeholder by vite.config.js). Every rule is scoped to
+   .why-kimaya or .treatment-appt; the form fields reuse the existing
+   .appt-form-group / .input-icon-wrapper / .appt-submit-btn styles. */
+
+/* Why Choose Kimaya */
+.why-kimaya .section-title span {
+  color: var(--primary);
+}
+
+.why-kimaya-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.why-kimaya-card {
+  background: var(--white);
+  border: 1px solid rgba(162, 41, 83, .08);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.why-kimaya-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px rgba(162, 41, 83, .16);
+}
+
+.why-kimaya-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: var(--primary-lt);
+  color: var(--primary);
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.why-kimaya-card h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 8px;
+}
+
+.why-kimaya-card p {
+  font-size: .93rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Book an Appointment */
+.treatment-appt-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  gap: 40px;
+  align-items: center;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px;
+  box-shadow: 0 18px 45px rgba(30, 20, 40, .12);
+  border-top: 4px solid var(--primary);
+}
+
+.treatment-appt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--primary);
+  background: var(--primary-lt);
+  border-radius: 50px;
+  padding: 6px 14px;
+  margin-bottom: 14px;
+}
+
+.treatment-appt-intro p {
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.treatment-appt-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.treatment-appt-form .appt-form-group {
+  margin-bottom: 16px;
+  min-width: 0;
+}
+
+.treatment-appt-form .appt-submit-btn {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+@media (max-width: 991px) {
+  .why-kimaya-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .treatment-appt-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 600px) {
+  .why-kimaya-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .why-kimaya-card {
+    padding: 22px 20px;
+  }
+
+  .treatment-appt-card {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+
+  .treatment-appt-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .why-kimaya-card,
+  .why-kimaya-card:hover {
+    transition: none;
+    transform: none;
+  }
+}

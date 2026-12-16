@@ -1,0 +1,58 @@
+  <!-- ═══ BOOK AN APPOINTMENT (treatment pages) ═══════════════════════
+       Same fields, names, validation and backend as the homepage banner
+       form: bound by bindAppointmentForm() through data-appt-inline, posted
+       to /api/appointment, saved to the Enquiries sheet with this page's
+       pathname as the source page. -->
+  <section class="section treatment-appt" id="book-appointment" aria-labelledby="treatmentApptTitle">
+    <div class="container">
+      <div class="treatment-appt-card">
+        <div class="treatment-appt-intro">
+          <span class="treatment-appt-eyebrow"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Appointments</span>
+          <h2 class="section-title" id="treatmentApptTitle">Book an Appointment</h2>
+          <p>Share your details and our team will call you to confirm a suitable date and time for your consultation.</p>
+        </div>
+
+        <form class="appt-modal-form treatment-appt-form" id="treatmentApptForm" data-appt-inline>
+          <div class="appt-form-group">
+            <label for="treatmentApptDoctor">Select Specialist Doctor</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user-md input-icon"></i>
+              <select id="treatmentApptDoctor" name="doctor_name" required>
+                <option value="Dr. Samhitha Alukur">Dr. Samhitha Alukur</option>
+                <option value="Dr. Juhul Patel">Dr. Juhul Patel</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="appt-form-group">
+            <label for="treatmentApptName">Full Name</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="treatmentApptName" name="name" placeholder="Enter your full name" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="appt-form-group">
+            <label for="treatmentApptPhone">Phone Number</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input type="tel" id="treatmentApptPhone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div class="appt-form-group">
+            <label for="treatmentApptDate">Preferred Appointment Date</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-calendar-days input-icon"></i>
+              <input type="date" id="treatmentApptDate" name="date" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary appt-submit-btn" id="treatmentApptSubmitBtn">
+            <span>Confirm Appointment</span>
+            <i class="fa-solid fa-arrow-right-long button-icon"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
