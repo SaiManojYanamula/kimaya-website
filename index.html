@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="./src/styles/main.css">
   <!-- Structured data (schema.org JSON-LD)
        TODO before deploy: replace the REPLACE_* placeholders below
-       (street address, pincode, lat/lng, opening hours, priceRange)
+       (street address, pincode, lat/lng, priceRange)
        with the real values from the Google Business Profile. Shipping
        them as-is feeds Google literal junk for a medical business. -->
   <script type="application/ld+json">
@@ -69,8 +69,8 @@
         {
           "@type": "OpeningHoursSpecification",
           "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-          "opens": "REPLACE_HH:MM",
-          "closes": "REPLACE_HH:MM"
+          "opens": "09:00",
+          "closes": "18:00"
         }
       ],
       "medicalSpecialty": ["Gynecologic", "Obstetric"],
