@@ -60,6 +60,11 @@ export function initApptModal() {
   triggers.forEach(function (btn) {
     btn.addEventListener('click', function (e) {
       e.preventDefault();
+      // A trigger can pre-select its doctor (e.g. the buttons on /doctors/),
+      // but only one of the two approved options.
+      var doctorSelect = document.getElementById('apptDoctor');
+      var preset = btn.getAttribute('data-doctor');
+      if (doctorSelect && preset && DOCTORS.indexOf(preset) !== -1) doctorSelect.value = preset;
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       if (!openedAt) openedAt = Date.now();
