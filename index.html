@@ -645,7 +645,7 @@
   <!-- ═══════════════════════════════════════════════════════════
      FERTILITY BANNER
 ═══════════════════════════════════════════════════════════════ -->
-  <section class="fertility-banner">
+  <section class="fertility-banner fertility-banner--with-form">
     <img src="assets/2025-09/fertility-services.webp" alt="Comprehensive Fertility Services"
       onerror="this.src='https://picsum.photos/seed/fertility01/1200/420';this.onerror=null;">
     <div class="fertility-banner-overlay">
@@ -654,6 +654,52 @@
         <p>From diagnosis to treatment to aftercare — Kimaya IVF is your complete fertility partner with world-class
           infrastructure in every centre.</p>
         <a href="#" class="btn btn-white btn-appt-trigger">Explore Fertility Help</a>
+      </div>
+
+      <!-- Inline appointment form: same fields, validation and backend as the popup -->
+      <div class="fertility-banner-form">
+        <h3>Request an Appointment</h3>
+        <form class="appt-modal-form banner-appt-form" id="bannerApptForm" data-appt-inline>
+          <div class="appt-form-group">
+            <label for="bannerApptDoctor">Select Specialist Doctor</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user-md input-icon"></i>
+              <select id="bannerApptDoctor" name="doctor_name" required>
+                <option value="Dr. Samhitha Alukur">Dr. Samhitha Alukur</option>
+                <option value="Dr. Juhul Patel">Dr. Juhul Patel</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="appt-form-group">
+            <label for="bannerApptName">Full Name</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-user input-icon"></i>
+              <input type="text" id="bannerApptName" name="name" placeholder="Enter your full name" autocomplete="name" required>
+            </div>
+          </div>
+
+          <div class="appt-form-group">
+            <label for="bannerApptPhone">Phone Number</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-phone input-icon"></i>
+              <input type="tel" id="bannerApptPhone" name="phone" placeholder="Enter your phone number" autocomplete="tel" required>
+            </div>
+          </div>
+
+          <div class="appt-form-group">
+            <label for="bannerApptDate">Preferred Appointment Date</label>
+            <div class="input-icon-wrapper">
+              <i class="fa-solid fa-calendar-days input-icon"></i>
+              <input type="date" id="bannerApptDate" name="date" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary appt-submit-btn" id="bannerApptSubmitBtn">
+            <span>Confirm Appointment</span>
+            <i class="fa-solid fa-arrow-right-long button-icon"></i>
+          </button>
+        </form>
       </div>
     </div>
   </section>

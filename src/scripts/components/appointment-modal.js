@@ -93,17 +93,38 @@ export function initApptModal() {
     }
   });
 
+  // The popup form (all pages).
+  var form = document.getElementById('apptForm');
+  if (form) bindAppointmentForm(form, { startedAt: function () { return openedAt; }, onSuccess: closeModal });
+
+  // Inline appointment forms on the page itself (e.g. the homepage fertility
+  // banner). Same fields, same validation, same /api/appointment backend and
+  // the same Google Sheet. The "time spent" spam signal counts from the
+  // visitor's first interaction with that form.
+  document.querySelectorAll('form[data-appt-inline]').forEach(function (inline) {
+    var firstTouch = 0;
+    var touch = function () { if (!firstTouch) firstTouch = Date.now(); };
+    inline.addEventListener('focusin', touch);
+    inline.addEventListener('pointerdown', touch);
+    bindAppointmentForm(inline, { startedAt: function () { return firstTouch; } });
+  });
+}
+
+// Wires one appointment form (popup or inline) to POST /api/appointment.
+// Fields are found by name inside the form: doctor_name, name, phone, date.
+function bindAppointmentForm(form, opts) {
+  var fields = {
+    doctor_name: form.querySelector('[name="doctor_name"]'),
+    name: form.querySelector('[name="name"]'),
+    phone: form.querySelector('[name="phone"]'),
+    date: form.querySelector('[name="date"]')
+  };
+  if (!fields.name || !fields.phone || !fields.date) return;
+
   // Selectable dates: today to 12 months ahead, in India Standard Time
   // (the server applies the same rule).
-  var dateInput = document.getElementById('apptDate');
-  if (dateInput) {
-    dateInput.setAttribute('min', istDate(Date.now()));
-    dateInput.setAttribute('max', istDate(Date.now(), LIMITS.maxDaysAhead));
-  }
-
-  // Form Submit
-  var form = document.getElementById('apptForm');
-  if (!form) return;
+  fields.date.setAttribute('min', istDate(Date.now()));
+  fields.date.setAttribute('max', istDate(Date.now(), LIMITS.maxDaysAhead));
 
   // Spam trap: an off-screen field people never see or reach; bots that fill
   // every input are rejected by the server. Added here (not in the HTML) so the
@@ -117,7 +138,7 @@ export function initApptModal() {
   honeypot.style.cssText = 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;opacity:0;';
   form.appendChild(honeypot);
 
-  var submitBtn = document.getElementById('apptSubmitBtn');
+  var submitBtn = form.querySelector('button[type="submit"]');
   var idleHtml = submitBtn ? submitBtn.innerHTML : '';
   var submitting = false;
   var idem = null; // { key, payload } — reused for retries of identical details
@@ -136,12 +157,6 @@ export function initApptModal() {
     e.preventDefault();
     if (submitting) return; // ignore double clicks while a request is in flight
 
-    var fields = {
-      doctor_name: document.getElementById('apptDoctor'),
-      name: document.getElementById('apptName'),
-      phone: document.getElementById('apptPhone'),
-      date: document.getElementById('apptDate')
-    };
     var values = {
       doctor_name: fields.doctor_name ? fields.doctor_name.value : '',
       name: fields.name.value,
@@ -174,7 +189,7 @@ export function initApptModal() {
         'Content-Type': 'application/json',
         'Idempotency-Key': idem.key,
         'X-Form-Hp': honeypot.value,
-        'X-Form-Elapsed': String(openedAt ? Date.now() - openedAt : 0)
+        'X-Form-Elapsed': String(opts.startedAt() ? Date.now() - opts.startedAt() : 0)
       },
       body: payload
     })
@@ -189,7 +204,7 @@ export function initApptModal() {
           form.reset();
           if (fields.doctor_name) fields.doctor_name.value = DOCTORS[0];
           setBusy(false);
-          closeModal();
+          if (opts.onSuccess) opts.onSuccess();
           alert(
             'Thank you. Your appointment request has been received.\n\n' +
             'Reference: ' + r.data.submission_id + '\n\n' +

@@ -47,3 +47,88 @@
     padding: 0 24px;
   }
 }
+
+/* ── BANNER WITH INLINE APPOINTMENT FORM (homepage) ───────── */
+/* The image becomes a background so the banner can grow with the form. */
+.fertility-banner--with-form {
+  height: auto;
+  min-height: 420px;
+}
+
+.fertility-banner--with-form img {
+  position: absolute;
+  inset: 0;
+}
+
+.fertility-banner--with-form .fertility-banner-overlay {
+  position: relative;
+  min-height: 420px;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 32px 0;
+}
+
+.fertility-banner-form {
+  flex: 0 1 560px;
+  margin-right: 40px;
+  background: var(--white);
+  border-radius: 20px;
+  padding: 24px 26px 22px;
+  box-shadow: 0 18px 45px rgba(30, 20, 40, .22);
+}
+
+.fertility-banner-form h3 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 14px;
+}
+
+.banner-appt-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 16px;
+}
+
+.banner-appt-form .appt-form-group {
+  margin-bottom: 14px;
+}
+
+.banner-appt-form .appt-submit-btn {
+  grid-column: 1 / -1;
+  margin-top: 4px;
+}
+
+@media (max-width: 992px) {
+  .fertility-banner--with-form .fertility-banner-overlay {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .fertility-banner-form {
+    flex: none;
+    margin: 0 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .fertility-banner--with-form {
+    height: auto;
+  }
+
+  .fertility-banner--with-form .fertility-banner-overlay {
+    background: linear-gradient(180deg, rgba(162, 41, 83, .88) 0%, rgba(162, 41, 83, .55) 55%, rgba(162, 41, 83, .35) 100%);
+    padding: 36px 0 28px;
+  }
+
+  .fertility-banner-form {
+    margin: 0 16px;
+    padding: 20px 18px 18px;
+  }
+
+  .banner-appt-form {
+    grid-template-columns: 1fr;
+  }
+}
